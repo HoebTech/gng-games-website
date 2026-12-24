@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
     <script>
     !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="xi Si init Ni ji pr qi Ui $i capture calculateEventProperties Zi register register_once register_for_session unregister unregister_for_session Yi getFeatureFlag getFeatureFlagPayload getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync Ki identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty Qi Wi createPersonProfile setInternalOrTestUser Ji Fi tn opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing zi debug mr it getPageViewId captureTraceFeedback captureTraceMetric Ri".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
     posthog.init('phc_sbv8Sdi6LJhSr4TYMCvmjWpf2fjELskfisNoyNy6hWDy', {
@@ -9,1318 +10,1091 @@
         person_profiles: 'identified_only', // or 'always' to create profiles for anonymous users as well
     })
 </script>
-    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Games — Game Night Guild</title>
     <meta name="description" content="Explore the games behind Game Night Guild — the Survey Says answer showdown, classic trivia, the Linked Up word-chain race, the Off the Top first-letter survey race, old-school music bingo, live karaoke, and GNG Tournaments — venue-run bracket software for any head-to-head game — all powered by custom-built software and live hosts.">
+    <meta name="theme-color" content="#000e26">
+    <link rel="icon" href="images/gng-logo.png">
+    <script>document.documentElement.classList.add('js');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Exact palette from gamenightguild.net */
-            --bg-primary: #0C0E1F;
-            --bg-secondary: #10122a;
-            --bg-card: #141636;
-            --bg-card-hover: #191c42;
-            --border-color: #232650;
+            /* Ground matches the logo artwork, so the logo sits on the page without a box */
+            --ground: #001534;
+            --ground-deep: #000e26;
+            --panel: #04214b;
+            --panel-up: #0a2d62;
+            --line: #1d4377;
 
-            --text-primary: #ffffff;
-            --text-secondary: #9d9fba;
-            --text-muted: #646680;
+            --text: #ffffff;
+            --text-soft: #bccae6;
 
             --gold: #FBBA1F;
-            --gold-bright: #fcc94e;
-            --gold-glow: rgba(251, 186, 31, 0.15);
-
-            --purple-deep: #451174;
+            --gold-bright: #ffd05c;
+            --cyan: #1ab0de;
             --purple: #60229D;
-            --purple-bright: #7e3fc0;
-            --purple-glow: rgba(96, 34, 157, 0.20);
+            --lilac: #c39bff;
+            --pink: #f57ab8;
+            --emerald: #34D399;
+            --coral: #FA8A5C;
 
-            --cyan: #0090BA;
-            --cyan-bright: #1ab0de;
-            --cyan-glow: rgba(0, 144, 186, 0.15);
+            --font-display: 'Anton', Impact, 'Haettenschweiler', 'Arial Narrow Bold', sans-serif;
+            --font-main: 'Poppins', -apple-system, 'Segoe UI', sans-serif;
 
-            --pink: #EC4899;
-            --pink-bright: #f472b6;
-            --pink-glow: rgba(236, 72, 153, 0.15);
-
-            --emerald: #10B981;
-            --emerald-bright: #34D399;
-            --emerald-glow: rgba(16, 185, 129, 0.15);
-
-            --coral: #F2683C;
-            --coral-bright: #FA8A5C;
-            --coral-glow: rgba(242, 104, 60, 0.16);
-
-            --brown: #63492D;
-
-            --gradient-purple: linear-gradient(135deg, #60229D, #451174);
-            --gradient-hero: linear-gradient(180deg, rgba(69, 17, 116, 0.08) 0%, transparent 50%);
-
-            --radius: 16px;
-            --radius-sm: 10px;
-            --shadow-card: 0 4px 30px rgba(0,0,0,0.5);
-            --font-main: 'Poppins', -apple-system, sans-serif;
-            --font-mono: 'Space Mono', monospace;
+            --gutter: clamp(1.125rem, 4vw, 2.5rem);
+            --nav-h: 68px;
+            --r-tile: 14px;
+            --ease: cubic-bezier(.2, .7, .2, 1);
         }
+
+        /* Per-game colour. --tile is the solid fill, --on-tile its text, --ink the colour as text on navy. */
+        .g-linkedup    { --tile: #b98cff; --ink: #c39bff; }
+        .g-musicbingo  { --tile: var(--pink); --ink: var(--pink); }
+        .g-offthetop   { --tile: var(--coral); --ink: var(--coral); }
+        .g-surveysays  { --tile: var(--gold); --ink: var(--gold); }
+        .g-trivia      { --tile: var(--cyan); --ink: #45c4ec; }
+        .g-karaoke     { --tile: var(--emerald); --ink: var(--emerald); }
+        .g-tournaments { --tile: #ffd98a; --ink: #ffd98a; }
 
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 16px); }
         body {
-            font-family: var(--font-main);
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-            overflow-x: hidden;
+            font-family: var(--font-main); font-size: 1rem; line-height: 1.6;
+            background: var(--ground); color: var(--text);
+            overflow-wrap: break-word;
         }
-        a { color: var(--purple-bright); text-decoration: none; transition: all 0.25s ease; }
-        a:hover { color: var(--cyan-bright); }
-        img { max-width: 100%; display: block; }
+        a { color: var(--gold); text-underline-offset: 0.2em; }
+        a:hover { color: var(--gold-bright); }
+        img { max-width: 100%; height: auto; display: block; }
+        ul { list-style: none; }
+        button, select { font: inherit; color: inherit; }
+        [hidden] { display: none !important; }
+        :focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 6px; }
+        main:focus { outline: none; }
+
+        .vh {
+            position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+            overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+        }
+        .skip {
+            position: fixed; top: 10px; left: 10px; z-index: 200;
+            background: var(--gold); color: var(--ground); font-weight: 700;
+            padding: 0.75rem 1.25rem; border-radius: 10px;
+            transform: translateY(-200%);
+        }
+        .skip:focus { transform: none; color: var(--ground); }
 
         /* ============ NAV ============ */
         .nav {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-            background: rgba(12, 14, 31, 0.88);
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--border-color);
-            padding: 0 2rem;
+            position: sticky; top: 0; z-index: 100;
+            background: var(--ground-deep); border-bottom: 1px solid var(--line);
         }
         .nav-inner {
-            max-width: 1200px; margin: 0 auto;
-            display: flex; align-items: center; justify-content: space-between;
-            height: 70px;
+            max-width: calc(1200px + 2 * var(--gutter)); margin: 0 auto; min-height: var(--nav-h);
+            padding: 0 var(--gutter);
+            display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
         }
         .nav-brand {
-            display: flex; align-items: center; gap: 0.75rem;
-            font-weight: 700; font-size: 1.1rem; color: var(--text-primary);
+            display: flex; align-items: center; gap: 0.7rem; margin-right: auto;
+            min-height: 48px; color: #fff; text-decoration: none;
+            font-weight: 700; font-size: 1.05rem; line-height: 1.15;
         }
-        .nav-brand img { height: 48px; width: 48px; border-radius: 8px; }
-        .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+        .nav-brand:hover { color: var(--gold); }
+        .nav-brand img { width: 48px; height: 47px; border-radius: 8px; }
+        .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.25rem; padding: 0.5rem 0; width: 100%; }
         .nav-links a {
-            color: var(--text-secondary); font-size: 0.9rem; font-weight: 500;
-            transition: color 0.25s;
+            display: flex; align-items: center; min-height: 44px; padding: 0 0.8rem;
+            color: var(--text-soft); text-decoration: none; font-size: 0.92rem; font-weight: 500;
+            border-radius: 8px; transition: color .15s, background-color .15s;
         }
-        .nav-links a:hover { color: var(--text-primary); }
-        .nav-cta {
-            background: var(--gradient-purple); color: #fff;
-            padding: 0.55rem 1.4rem; border-radius: 8px;
-            font-weight: 600; font-size: 0.85rem;
-            transition: transform 0.2s, box-shadow 0.2s;
+        .nav-links a:hover { color: #fff; background: var(--panel); }
+        .nav a.nav-cta {
+            display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem;
+            background: var(--gold); color: var(--ground); border-radius: 10px;
+            font-weight: 700; font-size: 0.92rem; text-decoration: none; white-space: nowrap;
+            transition: background-color .15s;
         }
-        .nav-cta:hover {
-            color: #fff; transform: translateY(-1px);
-            box-shadow: 0 4px 20px rgba(96, 34, 157, 0.4);
+        .nav a.nav-cta:hover { background: var(--gold-bright); color: var(--ground); }
+        .nav-fb { gap: 0.5rem; }
+        .nav-fb svg, .footer-fb svg { width: 20px; height: 20px; flex-shrink: 0; color: #5a9dff; }
+        .nav-toggle, .nav-book { display: none !important; }
+        .nav-toggle {
+            align-items: center; gap: 0.6rem; min-height: 44px; min-width: 44px; padding: 0 0.8rem;
+            background: none; border: 2px solid var(--line); border-radius: 10px;
+            font-weight: 600; font-size: 0.92rem; cursor: pointer;
         }
-        .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 0.5rem; }
-        .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--text-primary); margin: 5px 0; border-radius: 2px; }
-        .nav-fb {
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            color: #1877F2 !important; font-weight: 600; font-size: 0.9rem;
+        .nav-toggle:hover { border-color: var(--cyan); }
+        .nav-toggle i { position: relative; width: 18px; height: 12px; display: block; }
+        .nav-toggle i::before, .nav-toggle i::after {
+            content: ''; position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px;
+            background: currentColor; transition: transform .2s var(--ease);
         }
-        .nav-fb:hover { color: #4293ff !important; }
-        .nav-fb svg { width: 22px; height: 22px; flex-shrink: 0; }
+        .nav-toggle i::before { top: 1px; }
+        .nav-toggle i::after { bottom: 1px; }
+        .nav-toggle[aria-expanded="true"] i::before { transform: translateY(4px) rotate(45deg); }
+        .nav-toggle[aria-expanded="true"] i::after { transform: translateY(-4px) rotate(-45deg); }
+
+        @media (min-width: 1100px) {
+            .nav-inner { flex-wrap: nowrap; }
+            .nav-links { width: auto; flex-wrap: nowrap; }
+            .nav-links .nav-cta { margin-left: 0.5rem; }
+        }
+        @media (max-width: 1099px) {
+            /* Without JavaScript the links simply wrap under the logo and the bar scrolls away */
+            html:not(.js) .nav { position: static; }
+            .js .nav-toggle, .js .nav-book { display: inline-flex !important; }
+            .js .nav-links {
+                display: none; position: absolute; top: 100%; left: 0; right: 0; width: auto;
+                flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0;
+                max-height: calc(100vh - var(--nav-h)); max-height: calc(100dvh - var(--nav-h));
+                overflow-y: auto; overscroll-behavior: contain;
+                background: var(--ground-deep); border-bottom: 2px solid var(--gold);
+                padding: 0.75rem var(--gutter) 1.5rem;
+            }
+            .js .nav-links.active { display: flex; }
+            .js .nav-links a:not(.nav-cta) {
+                min-height: 52px; padding: 0 0.25rem; border-radius: 0;
+                font-size: 1.05rem; color: #fff; border-bottom: 1px solid var(--line);
+            }
+            .js .nav .nav-links a.nav-cta { display: flex; justify-content: center; margin-top: 1rem; min-height: 52px; font-size: 1.05rem; }
+        }
+        @media (max-width: 480px) {
+            .nav-inner { gap: 0.5rem; }
+            .nav-brand { font-size: 0.86rem; gap: 0.5rem; max-width: 8.6rem; }
+            .nav-brand img { width: 42px; height: 41px; }
+            .nav a.nav-cta.nav-book { padding: 0 0.9rem; }
+            .nav-toggle { padding: 0 0.7rem; }
+        }
+        @media (max-width: 359px) {
+            .nav-toggle b { display: none; }
+        }
+
+        /* ============ BUTTONS ============ */
+        .btn-primary, .btn-secondary {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+            min-height: 52px; padding: 0.6rem 1.6rem; border-radius: 12px;
+            font-weight: 700; font-size: 1rem; line-height: 1.25; text-decoration: none; text-align: center;
+            border: 2px solid transparent; transition: background-color .15s, border-color .15s, color .15s, transform .15s;
+        }
+        .btn-primary { background: var(--gold); color: var(--ground); }
+        .btn-primary:hover { background: var(--gold-bright); color: var(--ground); }
+        .btn-secondary { border-color: var(--cyan); color: #fff; }
+        .btn-secondary:hover { background: var(--cyan); color: var(--ground); }
+        .btn-primary:active, .btn-secondary:active { transform: translateY(2px); }
+        .btn-primary:focus-visible, .btn-secondary:focus-visible { border-radius: 12px; }
+
+        /* ============ TYPE ============ */
+        .section { padding: clamp(3.5rem, 8vw, 6.5rem) var(--gutter); }
+        .section-inner { max-width: 1200px; margin: 0 auto; }
+        .section--deep { background: var(--ground-deep); }
+        .section-label { color: var(--gold); font-weight: 600; font-size: 1rem; margin-bottom: 0.5rem; }
+        .section-title {
+            font-family: var(--font-display); font-weight: 400;
+            font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.12; letter-spacing: 0.005em;
+            text-wrap: balance; margin-bottom: 1rem;
+        }
+        .section-subtitle { color: var(--text-soft); font-size: 1.0625rem; line-height: 1.7; max-width: 62ch; text-wrap: pretty; }
 
         /* ============ HERO ============ */
-        .hero {
-            min-height: 100vh; display: flex; align-items: center; justify-content: center;
-            text-align: center; padding: 8rem 2rem 4rem;
-            background: var(--gradient-hero);
-            position: relative;
-        }
-        .hero::before {
-            content: '';
-            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-            background:
-                radial-gradient(ellipse 700px 500px at 20% 35%, rgba(69, 17, 116, 0.10), transparent),
-                radial-gradient(ellipse 600px 400px at 80% 65%, rgba(0, 144, 186, 0.06), transparent);
-            pointer-events: none;
-        }
-        .hero-content { max-width: 800px; position: relative; z-index: 1; }
-        .hero-logo { display: block; margin: 0 auto 2rem; height: 200px; width: auto; }
+        .hero { padding: clamp(2rem, 5vw, 4.5rem) var(--gutter) clamp(2.5rem, 5vw, 4.5rem); overflow: clip; }
+        .hero-inner { max-width: 1200px; margin: 0 auto; display: grid; gap: 2.25rem; align-items: center; }
         .hero h1 {
-            font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 900;
-            line-height: 1.1; margin-bottom: 1.5rem;
-            letter-spacing: -0.02em;
+            font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
+            font-size: min(13.2vw, 4.6rem); line-height: 1.06; letter-spacing: 0.005em;
+            margin-bottom: 1.1rem;
         }
-        .text-gold { color: var(--gold); }
-        .text-cyan { color: var(--cyan-bright); }
-        .text-purple { color: var(--purple-bright); }
-        .hero p {
-            font-size: 1.15rem; color: var(--text-secondary);
-            max-width: 600px; margin: 0 auto 2.5rem; line-height: 1.7;
+        .hero h1 .text-gold { white-space: nowrap; }
+        .hero h1 .text-purple { display: block; text-wrap: balance; }
+        .text-gold { color: var(--gold); } .text-cyan { color: var(--cyan); } .text-purple { color: var(--lilac); }
+        .hero p { color: var(--text-soft); font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.65; max-width: 34em; margin-bottom: 1.6rem; }
+        .hero-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+        .hero-art { position: relative; }
+        .hero-art .tv { border-radius: 16px; border: 3px solid var(--gold); overflow: hidden; }
+        .hero-art .handset {
+            position: absolute; right: -1%; bottom: -9%; width: 21%;
+            border-radius: 14px; border: 3px solid var(--ground); outline: 2px solid var(--cyan); overflow: hidden;
         }
-        .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-        .btn-primary {
-            background: var(--gradient-purple); color: #fff;
-            padding: 0.85rem 2rem; border-radius: 10px;
-            font-weight: 700; font-size: 0.95rem; border: none; cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            text-transform: uppercase; letter-spacing: 0.05em;
-        }
-        .btn-primary:hover {
-            color: #fff; transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(96, 34, 157, 0.4);
-        }
-        .btn-secondary {
-            background: transparent; color: var(--cyan);
-            padding: 0.85rem 2rem; border-radius: 10px;
-            font-weight: 600; font-size: 0.95rem;
-            border: 1px solid var(--cyan);
-            transition: background 0.25s, box-shadow 0.25s;
-            text-transform: uppercase; letter-spacing: 0.05em;
-        }
-        .btn-secondary:hover {
-            color: var(--cyan-bright);
-            background: rgba(0, 144, 186, 0.08);
-            box-shadow: 0 4px 20px rgba(0, 144, 186, 0.15);
+        @media (max-width: 599px) { .hero-buttons > a { flex: 1 1 100%; } .hero-art { margin-bottom: 1rem; } }
+        @media (min-width: 960px) {
+            .hero-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 4vw, 4rem); }
+            .hero h1 { font-size: clamp(3.4rem, 5.6vw, 5.1rem); }
         }
 
-        /* Floating dots — matches main site's subtle particles */
-        .hero-dots { position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; overflow: hidden; }
-        .dot {
-            position: absolute; border-radius: 50%;
-            animation: floatDot 7s ease-in-out infinite;
+        /* ============ THE BOARD (game picker) ============ */
+        .board { display: grid; border: 1px solid var(--line); border-radius: 22px; background: var(--ground-deep); overflow: hidden; }
+        .board-side { padding: clamp(1.4rem, 3vw, 2.25rem); }
+        .board-side .section-title { font-size: clamp(2rem, 3.6vw, 2.9rem); }
+        .board-rows { padding: 0 clamp(0.75rem, 2vw, 1.25rem) clamp(0.75rem, 2vw, 1.25rem); display: grid; gap: 0.6rem; align-content: start; }
+        @media (min-width: 960px) {
+            .board { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+            .board-side { border-right: 3px solid var(--gold); }
+            .board-rows { padding: 1.25rem; min-height: 624px; }
         }
-        .dot:nth-child(1) { top: 10%; left: 14%; width: 5px; height: 5px; background: var(--purple); opacity: 0.5; }
-        .dot:nth-child(2) { top: 7%;  right: 22%; width: 4px; height: 4px; background: var(--gold); opacity: 0.35; animation-delay: 2s; }
-        .dot:nth-child(3) { top: 55%; left: 28%; width: 4px; height: 4px; background: var(--cyan); opacity: 0.3; animation-delay: 4s; }
-        .dot:nth-child(4) { top: 30%; right: 12%; width: 5px; height: 5px; background: var(--purple-bright); opacity: 0.25; animation-delay: 1s; }
-        .dot:nth-child(5) { bottom: 28%; right: 32%; width: 3px; height: 3px; background: var(--cyan); opacity: 0.2; animation-delay: 3s; }
-        .dot:nth-child(6) { bottom: 35%; left: 10%; width: 4px; height: 4px; background: var(--gold); opacity: 0.2; animation-delay: 5s; }
-        @keyframes floatDot { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+        .vibes { border: 0; margin-top: 1.5rem; min-width: 0; }
+        html:not(.js) .vibes { display: none; }
+        .vibes legend { font-weight: 600; margin-bottom: 0.6rem; }
+        .vibes > div { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .chip {
+            min-height: 44px; padding: 0 1rem; border-radius: 10px; cursor: pointer;
+            background: transparent; border: 2px solid var(--line); font-weight: 600; font-size: 0.92rem;
+            transition: border-color .15s, background-color .15s, color .15s;
+        }
+        .chip:hover { border-color: var(--cyan); }
+        .chip[aria-pressed="true"] { background: var(--cyan); border-color: var(--cyan); color: var(--ground); }
+        .vibe-status { color: var(--text-soft); font-size: 0.92rem; margin-top: 0.75rem; min-height: 1.6em; }
 
-        /* ============ SECTIONS ============ */
-        .section { padding: 6rem 2rem; }
-        .section-inner { max-width: 1200px; margin: 0 auto; }
-        .section-label {
-            font-family: var(--font-mono);
-            font-size: 0.75rem; text-transform: uppercase;
-            letter-spacing: 0.15em; color: var(--gold);
-            margin-bottom: 0.75rem;
+        .row-link {
+            display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 0 0.9rem;
+            min-height: 76px; padding: 0.6rem 1rem 0.6rem 0.8rem;
+            background: var(--panel); border: 2px solid var(--tile); border-radius: var(--r-tile);
+            color: #fff; text-decoration: none; transition: background-color .18s, color .18s;
         }
-        .section-title {
-            font-size: clamp(1.8rem, 4vw, 2.5rem);
-            font-weight: 800; line-height: 1.2; margin-bottom: 1rem;
+        .disc {
+            width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+            background: rgba(0, 14, 38, 0.6); font-size: 1.25rem; line-height: 1;
         }
-        .section-subtitle {
-            font-size: 1.05rem; color: var(--text-secondary);
-            max-width: 600px; line-height: 1.7; margin-bottom: 3rem;
-        }
-        .divider { border: none; border-top: 1px solid var(--border-color); margin: 0; }
-
-        /* ============ GAME CARDS ============ */
-        .game-showcase { display: grid; gap: 4rem; }
-        .game-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            overflow: hidden;
-            transition: border-color 0.3s, box-shadow 0.3s;
-        }
-        .game-card:hover { box-shadow: var(--shadow-card); }
-        .game-card--surveysays:hover { border-color: rgba(251, 186, 31, 0.35); box-shadow: 0 4px 40px rgba(251, 186, 31, 0.08); }
-        .game-card--trivia:hover { border-color: rgba(0, 144, 186, 0.35); box-shadow: 0 4px 40px rgba(0, 144, 186, 0.08); }
-        .game-card--musicbingo:hover { border-color: rgba(236, 72, 153, 0.35); box-shadow: 0 4px 40px rgba(236, 72, 153, 0.10); }
-        .game-card--karaoke:hover { border-color: rgba(16, 185, 129, 0.35); box-shadow: 0 4px 40px rgba(16, 185, 129, 0.10); }
-        .game-card--linkedup:hover { border-color: rgba(143, 92, 214, 0.40); box-shadow: 0 4px 40px rgba(96, 34, 157, 0.12); }
-        .game-card--offthetop:hover { border-color: rgba(250, 138, 92, 0.40); box-shadow: 0 4px 40px rgba(242, 104, 60, 0.12); }
-        .game-card--tournaments:hover { border-color: rgba(251, 186, 31, 0.35); box-shadow: 0 4px 40px rgba(251, 186, 31, 0.08); }
-
-        .game-header {
-            padding: 2.5rem 2.5rem 1.5rem;
-            display: flex; align-items: flex-start; gap: 1.5rem;
-        }
-        .game-icon {
-            width: 64px; height: 64px; border-radius: 14px;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.8rem; flex-shrink: 0;
-        }
-        .game-icon--surveysays { background: var(--gold-glow); border: 1px solid rgba(251, 186, 31, 0.25); }
-        .game-icon--trivia { background: var(--cyan-glow); border: 1px solid rgba(0, 144, 186, 0.25); }
-        .game-icon--musicbingo { background: var(--pink-glow); border: 1px solid rgba(236, 72, 153, 0.25); }
-        .game-icon--karaoke { background: var(--emerald-glow); border: 1px solid rgba(16, 185, 129, 0.25); }
-        .game-icon--linkedup { background: var(--purple-glow); border: 1px solid rgba(96, 34, 157, 0.30); }
-        .game-icon--offthetop { background: var(--coral-glow); border: 1px solid rgba(242, 104, 60, 0.30); }
-        .game-icon--tournaments { background: var(--gold-glow); border: 1px solid rgba(251, 186, 31, 0.25); }
-
-        .game-header h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.3rem; }
-        .surveysays-color { color: var(--gold); }
-        .trivia-color { color: var(--cyan); }
-        .musicbingo-color { color: var(--pink); }
-        .karaoke-color { color: var(--emerald); }
-        .linkedup-color { color: var(--purple-bright); }
-        .offthetop-color { color: var(--coral-bright); }
-        .tournaments-color { color: var(--gold); }
-        .game-tagline { color: var(--text-secondary); font-size: 0.95rem; font-style: italic; }
-        .game-credit {
-            display: inline-block; margin-top: 0.6rem;
-            font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.06em;
-            padding: 0.28rem 0.7rem;
-            border: 1px solid currentColor; border-radius: 999px;
-            line-height: 1;
+        .row-name { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.02em; color: var(--ink); display: block; }
+        .row-format { display: block; font-size: 0.9rem; line-height: 1.4; color: var(--text-soft); }
+        .row-vibe { display: none; font-size: 0.9rem; color: var(--text-soft); text-align: right; line-height: 1.4; }
+        .row-arrow { font-size: 1.25rem; color: var(--ink); }
+        .row-link:hover, .row-link:focus-visible { background: var(--tile); }
+        .row-link:hover *, .row-link:focus-visible * { color: var(--ground); }
+        .row-link:focus-visible { border-radius: var(--r-tile); }
+        @media (min-width: 680px) {
+            .row-link { grid-template-columns: 44px minmax(0, 1fr) minmax(0, 18rem) auto; }
+            .row-vibe { display: block; }
+            .row-name { font-size: 1.75rem; }
         }
 
-        .game-body { padding: 0 2.5rem 2.5rem; }
-        .game-desc {
-            font-size: 1.05rem; color: var(--text-secondary);
-            line-height: 1.8; margin-bottom: 2rem;
+        /* ============ COMPARISON ============ */
+        .picker { display: none; }
+        .table-wrap { position: relative; margin-top: 2rem; overflow-x: auto; border-radius: 18px; border: 1px solid var(--line); }
+        .cmp { width: 100%; min-width: 960px; border-collapse: separate; border-spacing: 0; background: var(--ground-deep); }
+        .cmp th, .cmp td { padding: 0.95rem 1rem; text-align: left; vertical-align: top; font-size: 0.92rem; line-height: 1.45; border-bottom: 1px solid var(--line); }
+        .cmp thead th {
+            background: var(--panel); border-bottom: 4px solid var(--tile, var(--line)); vertical-align: bottom;
+            font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink);
         }
-
-        .features {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1.25rem; margin-bottom: 2rem;
-        }
-        .feat {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            padding: 1.25rem;
-            transition: border-color 0.25s;
-        }
-        .feat:hover { border-color: rgba(255,255,255,0.06); }
-        .feat .ico { font-size: 1.3rem; margin-bottom: 0.5rem; display: block; }
-        .feat h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.35rem; }
-        .feat p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
-
-        /* Tournament formats */
-        .formats-head {
-            font-size: 1.1rem; font-weight: 800;
-            margin-bottom: 1.25rem;
-        }
-        .formats {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.25rem; margin-bottom: 2rem;
-        }
-        .format {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius-sm);
-            padding: 1.25rem;
-            transition: border-color 0.25s;
-        }
-        .format:hover { border-color: rgba(251, 186, 31, 0.20); }
-        .format h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--gold); }
-        .format p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
-        .format .format-meta {
-            display: block; margin-top: 0.6rem;
-            font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
-            color: var(--text-muted); opacity: 0.7;
-        }
-
-        /* Phone mockups */
-        .phones {
-            display: grid; grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem; margin-top: 2rem; max-width: 660px;
-        }
-        .phone {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: 24px; padding: 6px;
-            aspect-ratio: 9/16;
-            position: relative; overflow: hidden;
-        }
-        .phone-inner {
-            background: var(--bg-card); border-radius: 20px;
-            width: 100%; height: 100%;
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            text-align: center; padding: 1rem; position: relative;
-        }
-        .phone-notch {
-            position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
-            width: 40%; height: 14px; background: var(--bg-secondary);
-            border-radius: 0 0 8px 8px;
-        }
-        .phone-lbl {
-            font-size: 0.6rem; color: var(--text-muted);
-            font-weight: 600; text-transform: uppercase;
-            letter-spacing: 0.1em;
-        }
-        .phone--has-img .phone-inner { padding: 0; }
-        .phone--has-img .phone-inner img {
-            width: 100%; height: 100%;
-            object-fit: contain; border-radius: 20px;
-        }
-        /* Linked Up & Off the Top: two phones + a landscape big-screen, all
-           aligned to the same height on one row (stacked on mobile). */
-        .shots {
-            display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-            gap: 1.5rem; margin-top: 2rem;
-        }
-        .shots .phone { height: 300px; }
-        .tv-frame {
-            height: 300px; aspect-ratio: 16 / 9;
-            background: var(--bg-secondary); border: 1px solid var(--border-color);
-            border-radius: 18px; padding: 8px; overflow: hidden;
-        }
-        .tv-frame img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
-
-        /* ============ BINGO CARD (Music Bingo) ============ */
-        .bingo-wrap {
-            position: relative;
-            max-width: 420px;
-            margin: 2rem auto 0;
-            padding: 2.5rem 1rem 1rem;
-        }
-        .bingo-card {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            padding: 1rem;
-            position: relative;
-            z-index: 1;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.4);
-        }
-        .bingo-header {
-            display: grid; grid-template-columns: repeat(5, 1fr);
-            gap: 0.4rem; margin-bottom: 0.5rem;
-        }
-        .bingo-header span {
-            text-align: center; font-weight: 900; font-size: 1.6rem;
-            color: var(--pink); font-family: var(--font-main);
-            letter-spacing: 0.05em;
-        }
-        .bingo-grid {
-            display: grid; grid-template-columns: repeat(5, 1fr);
-            gap: 0.4rem;
-        }
-        .bingo-cell {
-            aspect-ratio: 1 / 1;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            display: flex; align-items: center; justify-content: center;
-            text-align: center; padding: 0.25rem;
-            font-size: 0.6rem; font-weight: 600;
-            color: var(--text-secondary); line-height: 1.15;
-            position: relative;
-            overflow: hidden;
-        }
-        .bingo-cell--free {
-            background: var(--pink-glow);
-            color: var(--pink); font-size: 1.4rem;
-        }
-        .bingo-cell--dabbed::after {
-            content: ''; position: absolute;
-            width: 70%; height: 70%; border-radius: 50%;
-            background: rgba(236, 72, 153, 0.55);
-            box-shadow: 0 0 12px rgba(236, 72, 153, 0.5);
-            transform: rotate(-8deg);
-        }
-        .notes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-        .note {
-            position: absolute; color: var(--pink);
-            font-size: 1.6rem; opacity: 0.35;
-            animation: floatDot 7s ease-in-out infinite;
-        }
-        .note:nth-child(1) { top: 4%;  left: 6%;  animation-delay: 0s; }
-        .note:nth-child(2) { top: 12%; right: 8%; animation-delay: 1.5s; font-size: 1.2rem; opacity: 0.25; }
-        .note:nth-child(3) { bottom: 8%; left: 12%; animation-delay: 3s; font-size: 1.3rem; opacity: 0.3; }
-        .note:nth-child(4) { bottom: 20%; right: 4%; animation-delay: 4.5s; font-size: 1.8rem; opacity: 0.28; }
-
-        /* ============ FLOW STEPS ============ */
-        .steps {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 2rem;
-        }
-        .step {
-            text-align: center; padding: 2rem 1.5rem;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            position: relative;
-            transition: border-color 0.3s, transform 0.2s;
-        }
-        .step:hover { border-color: var(--purple); transform: translateY(-3px); }
-        .step-num {
-            font-family: var(--font-mono);
-            font-size: 2.5rem; font-weight: 700;
-            color: var(--gold); opacity: 0.2;
-            position: absolute; top: 0.75rem; right: 1rem;
-        }
-        .step .ico { font-size: 2rem; margin-bottom: 1rem; display: block; }
-        .step h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
-        .step p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
-
-        /* ============ COMPARISON TABLE ============ */
-        .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 2rem; }
-        .cmp {
-            width: 100%; border-collapse: separate; border-spacing: 0;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius); overflow: hidden; min-width: 560px;
-        }
-        .cmp th, .cmp td {
-            padding: 1rem 1.5rem; text-align: left;
-            border-bottom: 1px solid var(--border-color);
-            font-size: 0.9rem;
-        }
-        .cmp th {
-            background: var(--bg-secondary);
-            font-weight: 700; font-size: 0.8rem;
-            text-transform: uppercase; letter-spacing: 0.08em;
-            color: var(--text-secondary);
-        }
-        .cmp th:nth-child(2) { color: var(--purple-bright); }
-        .cmp th:nth-child(3) { color: var(--pink); }
-        .cmp th:nth-child(4) { color: var(--coral-bright); }
-        .cmp th:nth-child(5) { color: var(--gold); }
-        .cmp th:nth-child(6) { color: var(--cyan); }
-        .cmp th:nth-child(7) { color: var(--emerald); }
-        .cmp td { color: var(--text-secondary); }
-        .cmp td:first-child { color: var(--text-primary); font-weight: 600; }
-        .cmp tr:last-child td { border-bottom: none; }
+        .cmp thead th span { display: block; font-size: 1.3rem; margin-bottom: 0.3rem; }
+        .cmp td { color: var(--text-soft); }
+        .cmp tbody th { font-weight: 600; background: var(--ground-deep); position: sticky; left: 0; z-index: 1; width: 8.5rem; }
+        .cmp tbody tr:last-child > * { border-bottom: 0; }
         .cmp .chk { color: var(--gold); font-weight: 700; }
-        /* Per-game comparison cards (mobile only; hidden on desktop) */
-        .cmp-cards { display: none; margin-top: 2rem; }
-        .cmp-card {
-            background: var(--bg-card); border: 1px solid var(--border-color);
-            border-radius: var(--radius); padding: 1.1rem 1.25rem;
-        }
-        .cmp-card-title {
-            font-size: 1.15rem; font-weight: 800;
-            padding-bottom: 0.7rem; margin-bottom: 0.4rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-        .cmp-card dl { margin: 0; }
-        .cmp-card .row {
-            display: flex; justify-content: space-between; align-items: baseline;
-            gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border-color);
-        }
-        .cmp-card .row:last-child { border-bottom: none; padding-bottom: 0; }
-        .cmp-card dt {
-            color: var(--text-muted); font-size: 0.72rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.05em; flex-shrink: 0;
-        }
-        .cmp-card dd { margin: 0; color: var(--text-secondary); font-size: 0.88rem; text-align: right; }
-        .cmp-card .row--chk dd { color: var(--gold); font-weight: 700; }
+        .cmp td a { color: var(--ink); font-weight: 600; display: inline-flex; align-items: center; min-height: 32px; }
+        .cmp td.is-picked { background: var(--panel); }
+        .cmp td.is-picked:not(.chk) { color: #fff; }
 
-        /* ============ PITCH CARDS ============ */
-        .pitch-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
+        @media (max-width: 899px) {
+            .js .picker { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.75rem; }
+            .js .picker label { display: block; font-size: 0.92rem; font-weight: 600; margin-bottom: 0.35rem; }
+            .js .picker select {
+                width: 100%; min-height: 52px; padding: 0 2rem 0 0.8rem; border-radius: 12px; cursor: pointer;
+                border: 2px solid var(--tile); color: #fff; font-weight: 700; font-size: 1rem;
+                appearance: none; -webkit-appearance: none;
+                background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23fff' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 0.8rem center;
+            }
+            .js .table-wrap { margin-top: 0.75rem; overflow: hidden; }
+            .js .cmp { min-width: 0; display: block; }
+            .js .cmp tbody { display: block; }
+            .js .cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+            .js .cmp tbody tr { display: grid; grid-template-columns: 1fr 1fr; padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+            .js .cmp tbody tr:last-child { border-bottom: 0; }
+            .js .cmp tbody th { grid-column: 1 / -1; position: static; width: auto; padding: 0 1rem 0.25rem; border: 0; color: var(--text-soft); font-weight: 500; font-size: 0.875rem; }
+            .js .cmp tbody td { display: none; padding: 0 1rem; border: 0; font-size: 1rem; color: #fff; }
+            .js .cmp tbody td.is-a { display: block; order: 1; }
+            .js .cmp tbody td.is-b { display: block; order: 2; border-left: 1px solid var(--line); }
+            .js .cmp td.is-picked { background: none; }
+            .js .cmp td.chk { color: var(--gold); }
+            .js .cmp td a { min-height: 44px; }
         }
-        .pitch {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius); padding: 2rem;
-            transition: border-color 0.3s, transform 0.2s;
-        }
-        .pitch:hover { border-color: rgba(96, 34, 157, 0.35); transform: translateY(-2px); }
-        .pitch .ico { font-size: 1.5rem; margin-bottom: 0.75rem; display: block; }
-        .pitch h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
-        .pitch p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
 
-        /* ============ CTA BANNER ============ */
-        .cta {
-            text-align: center; padding: 5rem 2rem;
-            background: linear-gradient(180deg, transparent, rgba(69, 17, 116, 0.06), transparent);
+        @media (max-width: 359px) {
+            .js .picker select { padding: 0 1.6rem 0 0.6rem; font-size: 0.92rem; background-position: right 0.55rem center; }
         }
-        .cta h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 800; margin-bottom: 1rem; }
-        .cta p { color: var(--text-secondary); font-size: 1.05rem; max-width: 550px; margin: 0 auto 2rem; }
-        .cta .btn-primary { font-size: 1.05rem; padding: 1rem 2.5rem; }
-        .cta-phone { margin-top: 1.25rem; color: var(--text-secondary); font-size: 0.95rem; }
-        .cta-phone a { color: var(--gold); font-weight: 700; }
-        .cta-phone a:hover { color: var(--gold-bright); }
+
+        /* ============ GAMES ============ */
+        .game-showcase { display: grid; gap: clamp(4rem, 9vw, 7rem); }
+        .game-card { min-width: 0; }
+        .game-header {
+            display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem;
+            background: var(--tile); color: var(--ground); border-radius: var(--r-tile);
+            padding: 0.7rem 1rem 0.7rem 0.8rem; margin-bottom: 1.75rem;
+        }
+        .game-header h3 {
+            overflow-wrap: anywhere;
+            font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.015em;
+            font-size: clamp(1.6rem, 9vw, 3.4rem); line-height: 1.1; flex: 1 1 9rem;
+        }
+        .game-header .disc { background: var(--ground); width: 52px; height: 52px; font-size: 1.5rem; }
+        .game-credit { background: var(--ground); color: #fff; font-size: 0.85rem; font-weight: 600; padding: 0.35rem 0.85rem; border-radius: 999px; }
+        .game-tagline { font-size: clamp(1.25rem, 2.4vw, 1.7rem); font-weight: 700; line-height: 1.3; text-wrap: balance; }
+        .game-desc { color: var(--text-soft); font-size: 1.0625rem; line-height: 1.75; text-wrap: pretty; }
+        .game-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.5rem; }
+        .text-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink, var(--gold)); font-weight: 600; }
+        .text-link:hover { color: #fff; }
+        @media (max-width: 479px) { .game-actions .btn-primary { flex: 1 1 100%; } }
+        .game-body { display: grid; gap: 2rem; }
+        .game-intro { display: grid; gap: 1rem; align-content: start; min-width: 0; }
+        @media (min-width: 900px) {
+            .game-body { gap: 2.5rem clamp(2.5rem, 5vw, 4.5rem); }
+            .game-card--wide .game-intro { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1rem clamp(2.5rem, 5vw, 4.5rem); }
+            .game-card--wide .game-intro > div { grid-column: 2; }
+            .game-card--wide .game-tagline { grid-row: 1; }
+            .game-card--side .game-body { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; }
+            .game-card--side .features-wrap { grid-column: 1 / -1; }
+            .game-card--text .game-body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+            .game-card--text .fold { border-top: 0; }
+            .game-card--text .features { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* Screenshots: flex-grow equals each image's aspect ratio, so a row shares one height */
+        .shots { display: flex; gap: 0.75rem; min-width: 0; }
+        .shot {
+            position: relative; display: block; min-width: 0; border-radius: 14px; overflow: hidden;
+            border: 2px solid var(--line); background: var(--ground-deep); transition: border-color .15s;
+        }
+        .shot:hover { border-color: var(--ink); }
+        .shot:focus-visible { border-radius: 14px; }
+        .shot img { width: 100%; }
+        @media (min-width: 600px) { .shots { gap: 1rem; } .shot { flex: var(--ar) 1 0; } }
+        @media (max-width: 599px) {
+            .shots--tv { flex-wrap: wrap; }
+            .shots--tv .shot { flex: var(--ar) 1 0; }
+            .shots--tv .shot--tv { order: -1; flex: 1 1 100%; }
+            .shots--phones {
+                margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 10px; gap: 0.75rem;
+                overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter);
+            }
+            .shots--phones .shot { flex: 0 0 min(52vw, 220px); scroll-snap-align: start; }
+        }
+
+        /* Features and formats */
+        .fold { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
+        .fold + .fold { border-top: 0; }
+        .fold > summary {
+            list-style: none; cursor: pointer; min-height: 60px; padding: 0.75rem 0;
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        }
+        .fold > summary::-webkit-details-marker { display: none; }
+        .fold > summary h4 { font-size: 1.125rem; font-weight: 700; }
+        .fold > summary:hover h4 { color: var(--ink); }
+        .fold > summary::after {
+            content: ''; width: 11px; height: 11px; flex: none; margin-right: 6px;
+            border: solid var(--ink); border-width: 0 3px 3px 0; transform: translateY(-3px) rotate(45deg); transition: transform .2s var(--ease);
+        }
+        .fold[open] > summary::after { transform: translateY(3px) rotate(225deg); }
+        .features, .formats { display: grid; gap: 1.4rem clamp(1.5rem, 4vw, 3rem); padding: 0.5rem 0 1.75rem; }
+        @media (min-width: 640px) { .features, .formats { grid-template-columns: 1fr 1fr; } }
+        @media (min-width: 1000px) { .features, .formats { grid-template-columns: repeat(3, 1fr); } }
+        .feat { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.15rem 0.7rem; align-content: start; }
+        .feat .ico { font-size: 1.2rem; line-height: 1.5; }
+        .feat h5, .format h5 { font-size: 1rem; font-weight: 700; line-height: 1.5; }
+        .feat p { grid-column: 2; }
+        .feat p, .format p { font-size: 0.95rem; color: var(--text-soft); line-height: 1.6; }
+        .format h5 { color: var(--ink); }
+        .format-meta { display: block; margin-top: 0.3rem; font-size: 0.9rem; font-weight: 600; }
+
+        /* ============ BINGO CARD: printed paper, because the game is ============ */
+        .bingo-card { background: #fff8ea; color: #1c1630; border-radius: 10px; padding: clamp(0.6rem, 2.5vw, 1.1rem); width: 100%; max-width: 500px; margin: 0 auto; transform: rotate(-1.6deg); }
+        .bingo-header, .bingo-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        .bingo-header span { text-align: center; font-family: var(--font-display); font-size: clamp(1.8rem, 8vw, 2.8rem); line-height: 1.25; color: #c01f73; }
+        .bingo-grid { border: 2px solid #1c1630; }
+        .bingo-cell {
+            position: relative; aspect-ratio: 1; display: grid; place-items: center; text-align: center; padding: 2px;
+            border: 1px solid #1c1630; font-size: clamp(0.5rem, 2.6vw, 0.82rem); font-weight: 600; line-height: 1.2; overflow-wrap: normal;
+        }
+        .bingo-cell--free { font-size: 1.9rem; background: #fbd7e8; }
+        .bingo-cell--dabbed::after { content: ''; position: absolute; inset: 9%; border-radius: 47% 53% 50% 50% / 52% 48% 53% 47%; background: rgba(236, 72, 153, 0.5); }
+
+        /* ============ HOW IT WORKS ============ */
+        .steps { display: grid; gap: 1.5rem 2rem; margin-top: 2.5rem; }
+        .step { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 0.2rem 1rem; align-content: start; }
+        .step-num {
+            grid-row: span 2; width: 52px; height: 52px; border-radius: 50%; background: var(--gold); color: var(--ground);
+            display: grid; place-items: center; font-family: var(--font-display); font-size: 1.6rem;
+        }
+        .step h3 { font-size: 1.15rem; font-weight: 700; line-height: 1.4; }
+        .step p { color: var(--text-soft); }
+        @media (min-width: 640px) { .steps { grid-template-columns: 1fr 1fr; } }
+        @media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); } .step { grid-template-columns: 1fr; } .step-num { margin-bottom: 0.75rem; grid-row: auto; } }
+        .asides { display: grid; gap: 1.25rem 2.5rem; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+        .asides p { color: var(--text-soft); }
+        .asides strong { display: block; color: var(--ink); font-size: 1.05rem; }
+        @media (min-width: 900px) { .asides { grid-template-columns: repeat(3, 1fr); } }
+
+        /* ============ WHY BOOK ============ */
+        .pitch-grid { display: grid; gap: 2rem clamp(2rem, 5vw, 4rem); margin-top: 2.5rem; }
+        @media (min-width: 640px) { .pitch-grid { grid-template-columns: 1fr 1fr; } }
+        @media (min-width: 1000px) { .pitch-grid { grid-template-columns: repeat(3, 1fr); } }
+        .pitch h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.3rem; }
+        .pitch .ico { margin-right: 0.35rem; }
+        .pitch p { color: var(--text-soft); }
+
+        /* ============ CTA ============ */
+        .cta { background: var(--purple); padding: clamp(3rem, 7vw, 5.5rem) var(--gutter); }
+        .cta-inner { max-width: 1200px; margin: 0 auto; display: grid; gap: 1.75rem; align-items: center; }
+        .cta h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2.2rem, 5.5vw, 4rem); line-height: 1.1; margin-bottom: 0.75rem; text-wrap: balance; }
+        .cta p { font-size: 1.0625rem; max-width: 36em; color: #f0e6fb; }
+        .cta .btn-primary { min-height: 60px; font-size: 1.1rem; padding: 0.8rem 2rem; }
+        .cta-phone { margin-top: 0.9rem; }
+        .cta-phone a { color: var(--gold-bright); font-weight: 700; white-space: nowrap; }
+        @media (max-width: 599px) { .cta .btn-primary { width: 100%; } }
+        @media (min-width: 900px) { .cta-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 4rem; } }
 
         /* ============ FOOTER ============ */
-        .footer { border-top: 1px solid var(--border-color); padding: 3rem 2rem; text-align: center; }
-        .footer-inner { max-width: 1200px; margin: 0 auto; }
-        .footer-brand { display: inline-flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
-        .footer-brand img { height: 42px; width: 42px; border-radius: 6px; }
-        .footer-brand span { font-weight: 700; }
-        .footer p { color: var(--text-muted); font-size: 0.8rem; margin-bottom: 0.3rem; }
-        .footer-disclaimer { max-width: 680px; margin: 1.25rem auto 0; font-size: 0.7rem; opacity: 0.8; line-height: 1.5; }
-        .footer a { color: var(--text-muted); }
-        .footer a:hover { color: var(--purple-bright); }
-        .footer-links { display: flex; gap: 2rem; justify-content: center; margin-top: 1.5rem; list-style: none; }
-        .footer-links a { color: var(--text-secondary); font-size: 0.85rem; font-weight: 500; }
-        .footer-links a.footer-fb {
-            display: inline-flex; align-items: center; gap: 0.4rem;
-            color: #1877F2;
+        .footer { background: var(--ground); padding: 3rem var(--gutter); }
+        .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; gap: 1.5rem 3rem; }
+        .footer-brand { display: flex; align-items: center; gap: 1rem; font-weight: 700; font-size: 1.1rem; }
+        .footer-brand img { width: 112px; height: 110px; }
+        .footer p { color: var(--text-soft); font-size: 0.92rem; }
+        .footer p a { color: #fff; display: inline-block; padding: 0.25rem 0; }
+        .footer .footer-disclaimer { font-size: 0.875rem; max-width: 75ch; }
+        .footer-links { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+        .footer-links a { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; color: #fff; font-weight: 500; font-size: 0.95rem; text-decoration: none; }
+        .footer-links a:hover { color: var(--gold); text-decoration: underline; }
+        @media (min-width: 900px) {
+            .footer-inner { grid-template-columns: auto 1fr; }
+            .footer-brand { grid-row: span 3; align-self: start; }
         }
-        .footer-links a.footer-fb:hover { color: #4293ff; }
-        .footer-links a.footer-fb svg { width: 18px; height: 18px; }
 
-        /* ============ ANIMATIONS ============ */
-        .fi { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
-        .fi.vis { opacity: 1; transform: translateY(0); }
-        .d1 { transition-delay: 0.1s; }
-        .d2 { transition-delay: 0.2s; }
-        .d3 { transition-delay: 0.3s; }
-        .d4 { transition-delay: 0.4s; }
+        /* ============ SCREENSHOT VIEWER ============ */
+        .viewer { margin: auto; padding: 0; border: 0; background: none; color: #fff; max-width: 94vw; max-height: 94vh; overflow: visible; }
+        .viewer::backdrop { background: rgba(0, 9, 26, 0.93); }
+        .viewer img { max-width: 94vw; max-height: calc(94vh - 72px); width: auto; border-radius: 12px; margin: 0 auto; }
+        .viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; }
+        .viewer-bar p { font-weight: 600; line-height: 1.35; }
+        .viewer-close { min-height: 44px; padding: 0 1.1rem; border-radius: 10px; border: 0; background: var(--gold); color: var(--ground); font-weight: 700; cursor: pointer; }
+        .viewer-close:hover { background: var(--gold-bright); }
+        html:has(.viewer[open]) { overflow: hidden; }
 
-        /* ============ RESPONSIVE ============ */
-        @media (max-width: 768px) {
-            .nav-links { display: none; }
-            .nav-toggle { display: block; }
-            .nav-links.active {
-                display: flex; flex-direction: column;
-                position: absolute; top: 70px; left: 0; right: 0;
-                background: rgba(12, 14, 31, 0.98);
-                backdrop-filter: blur(20px);
-                padding: 1.5rem 2rem; gap: 1rem;
-                border-bottom: 1px solid var(--border-color);
-            }
-            .hero { min-height: auto; padding: 7rem 1.5rem 3rem; }
-            .hero h1 { font-size: 2rem; }
-            .section { padding: 4rem 1.5rem; }
-            .game-header { flex-direction: column; padding: 2rem 1.5rem 1rem; }
-            .game-body { padding: 0 1.5rem 2rem; }
-            .phones { grid-template-columns: repeat(2, 1fr); max-width: 340px; }
-            .features { grid-template-columns: 1fr; }
-            .formats { grid-template-columns: 1fr; }
-            /* Linked Up / Off the Top shots: two phones on one row, board full-width below */
-            .shots { gap: 0.75rem; }
-            .shots .phone { height: auto; width: calc(50% - 0.75rem); max-width: 180px; }
-            .tv-frame { height: auto; width: 100%; }
-
-            /* Comparison: hide the wide table, show per-game cards instead */
-            .cmp { display: none; }
-            .cmp-cards { display: grid; gap: 1rem; }
+        /* ============ MOTION / CONTRAST PREFERENCES ============ */
+        @media (prefers-reduced-motion: no-preference) {
+            html { scroll-behavior: smooth; }
+            .row-link:hover .row-arrow { transform: translateY(3px); }
+            .row-arrow { transition: transform .18s var(--ease); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .btn-primary:active, .btn-secondary:active { transform: none; }
+        }
+        @media (forced-colors: active) {
+            .chip[aria-pressed="true"] { outline: 3px solid Highlight; }
+            .game-header, .row-link, .btn-primary { border: 2px solid; }
+        }
+        @media print {
+            .nav, .picker, .vibes, .game-actions, .skip { display: none !important; }
         }
     </style>
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to main content</a>
+
 <!-- NAV -->
-<nav class="nav">
-    <div class="nav-inner">
+<header class="nav">
+    <nav class="nav-inner" aria-label="Main">
         <a href="https://gamenightguild.net" class="nav-brand">
-            <img src="images/gng-logo.png" alt="Game Night Guild">
+            <img src="images/gng-logo.png" width="850" height="833" alt="">
             Game Night Guild
         </a>
-        <button class="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')" aria-label="Menu">
-            <span></span><span></span><span></span>
-        </button>
-        <ul class="nav-links">
+        <a href="https://gamenightguild.net/#contact" class="nav-cta nav-book">Book<span class="vh"> an Event</span></a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><i aria-hidden="true"></i><b aria-hidden="true">Menu</b></button>
+        <ul class="nav-links" id="nav-links">
             <li><a href="#games">Our Games</a></li>
+            <li><a href="#compare">Compare</a></li>
             <li><a href="#tournaments">Tournaments</a></li>
             <li><a href="#how-it-works">How It Works</a></li>
-            <li><a href="#compare">Compare</a></li>
             <li><a href="#why-book">Why Book</a></li>
-            <li><a href="https://gamenightguild.net/#contact" class="nav-cta">Book an Event</a></li>
             <li><a href="https://www.facebook.com/GameNightGuild" class="nav-fb" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
-                Follow us on Facebook
+                Follow us on Facebook<span class="vh"> (opens in a new tab)</span>
             </a></li>
+            <li><a href="https://gamenightguild.net/#contact" class="nav-cta">Book an Event</a></li>
         </ul>
-    </div>
-</nav>
+    </nav>
+</header>
+
+<main id="main" tabindex="-1">
 
 <!-- HERO -->
-<section class="hero">
-    <div class="hero-dots">
-        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+<section class="hero" aria-labelledby="h-hero">
+    <div class="hero-inner">
+        <div class="hero-content">
+            <h1 id="h-hero"><span class="text-cyan">Trivia</span> and <span class="text-gold">Game Shows</span> <span class="text-purple">Powered by Our Tech.</span></h1>
+            <p>Digital game shows, classic paper bingo, and everything in between — custom-built software and live hosts for a night your crowd won't forget.</p>
+            <div class="hero-buttons">
+                <a href="https://gamenightguild.net/#contact" class="btn-primary">Book Your Event &rarr;</a>
+                <a href="#games" class="btn-secondary">Explore the Games</a>
+            </div>
+        </div>
+        <div class="hero-art">
+            <div class="tv"><img src="images/linkedup-board.jpeg" width="1600" height="900" alt="Linked Up on the big screen: a six-word chain from FIRE to ROOM with a countdown and live leaderboard" fetchpriority="high"></div>
+            <div class="handset"><img src="images/linkedup-chain.jpeg" width="830" height="1800" alt="The same chain on a player's phone"></div>
+        </div>
     </div>
-    <div class="hero-content">
-        <img src="images/gng-logo.png" alt="Game Night Guild" class="hero-logo">
-        <h1>
-            <span class="text-cyan">Trivia</span> and
-            <span class="text-gold">Game Shows</span><br>
-            <span class="text-purple">Powered by Our Tech.</span>
-        </h1>
-        <p>Digital game shows, classic paper bingo, and everything in between — custom-built software and live hosts for a night your crowd won't forget.</p>
-        <div class="hero-buttons">
-            <a href="https://gamenightguild.net/#contact" class="btn-primary">Book Your Event &rarr;</a>
-            <a href="#games" class="btn-secondary">Explore the Games</a>
+</section>
+
+<!-- GAME PICKER -->
+<section class="section" id="games" aria-labelledby="h-games" style="padding-top: 0">
+    <div class="section-inner">
+        <div class="board">
+            <div class="board-side">
+                <p class="section-label">Our Games</p>
+                <h2 class="section-title" id="h-games">Crowd Favorites to Meet Your Needs.</h2>
+                <p class="section-subtitle">From classic trivia to old-school music bingo to survey-style showdowns and live karaoke, we've got the game — and the crew — to make your night legendary.</p>
+                <fieldset class="vibes">
+                    <legend>Crowd vibe</legend>
+                    <div>
+                        <button type="button" class="chip" aria-pressed="true" data-vibe="">All</button>
+                        <button type="button" class="chip" aria-pressed="false" data-vibe="inclusive">Inclusive</button>
+                        <button type="button" class="chip" aria-pressed="false" data-vibe="singalong">Sing-along</button>
+                        <button type="button" class="chip" aria-pressed="false" data-vibe="loud">Loud</button>
+                        <button type="button" class="chip" aria-pressed="false" data-vibe="competitive">Competitive</button>
+                    </div>
+                    <p class="vibe-status" role="status">Showing 7 of 7</p>
+                </fieldset>
+            </div>
+            <ul class="board-rows">
+                <li data-vibes="inclusive"><a class="row-link g-linkedup" href="#linked-up">
+                    <span class="disc" aria-hidden="true">🔗</span>
+                    <span><span class="row-name">Linked Up</span> <span class="row-format">Word-chain puzzle race</span></span>
+                    <span class="row-vibe">Clever, collaborative, inclusive</span>
+                    <span class="row-arrow" aria-hidden="true">&darr;</span>
+                </a></li>
+                <li data-vibes="singalong"><a class="row-link g-musicbingo" href="#music-bingo">
+                    <span class="disc" aria-hidden="true">🎵</span>
+                    <span><span class="row-name">Music Bingo</span> <span class="row-format">Paper bingo with music</span></span>
+                    <span class="row-vibe">Nostalgic, unplugged, sing-along</span>
+                    <span class="row-arrow" aria-hidden="true">&darr;</span>
+                </a></li>
+                <li data-vibes="inclusive"><a class="row-link g-offthetop" href="#off-the-top">
+                    <span class="disc" aria-hidden="true">💭</span>
+                    <span><span class="row-name">Off the Top</span> <span class="row-format">First-letter survey race</span></span>
+                    <span class="row-vibe">Fast, punchy, inclusive</span>
+                    <span class="row-arrow" aria-hidden="true">&darr;</span>
+                </a></li>
+                <li data-vibes="loud"><a class="row-link g-surveysays" href="#survey-says">
+                    <span class="disc" aria-hidden="true">🎯</span>
+                    <span><span class="row-name">Survey Says</span> <span class="row-format">Survey-based guessing</span></span>
+                    <span class="row-vibe">Loud, chaotic, hilarious</span>
+                    <span class="row-arrow" aria-hidden="true">&darr;</span>
+                </a></li>
+                <li data-vibes="competitive"><a class="row-link g-trivia" href="#trivia">
+                    <span class="disc" aria-hidden="true">🧠</span>
+                    <span><span class="row-name">Trivia</span> <span class="row-format">Question &amp; answer trivia</span></span>
+                    <span class="row-vibe">Competitive, strategic, focused</span>
+                    <span class="row-arrow" aria-hidden="true">&darr;</span>
+                </a></li>
+                <li data-vibes="singalong loud"><a class="row-link g-karaoke" href="#karaoke">
+                    <span class="disc" aria-hidden="true">🎤</span>
+                    <span><span class="row-name">Karaoke</span> <span class="row-format">Live singing performances</span></span>
+                    <span class="row-vibe">Celebratory, loud, all-in sing-alongs</span>
+                    <span class="row-arrow" aria-hidden="true">&darr;</span>
+                </a></li>
+                <li data-vibes=""><a class="row-link g-tournaments" href="#gng-tournaments">
+                    <span class="disc" aria-hidden="true">🏆</span>
+                    <span><span class="row-name">GNG Tournaments</span> <span class="row-format">Bracket software your venue runs itself</span></span>
+                    <span class="row-vibe">For Leagues &amp; Venues</span>
+                    <span class="row-arrow" aria-hidden="true">&darr;</span>
+                </a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="section section--deep" id="compare" aria-labelledby="h-compare">
+    <div class="section-inner">
+        <p class="section-label">Side by Side</p>
+        <h2 class="section-title" id="h-compare">Which Game Fits Your Night?</h2>
+        <p class="section-subtitle">Every game runs on the same rock-solid tech. The difference is the vibe — pick the one that matches your crowd, or book a few for the ultimate game night.</p>
+        <div class="picker">
+            <div><label for="cmp-a">First game</label><select id="cmp-a" autocomplete="off"><option value="linkedup" selected>Linked Up</option><option value="musicbingo">Music Bingo</option><option value="offthetop">Off the Top</option><option value="surveysays">Survey Says</option><option value="trivia">Trivia</option><option value="karaoke">Karaoke</option></select></div>
+            <div><label for="cmp-b">Second game</label><select id="cmp-b" autocomplete="off"><option value="linkedup">Linked Up</option><option value="musicbingo" selected>Music Bingo</option><option value="offthetop">Off the Top</option><option value="surveysays">Survey Says</option><option value="trivia">Trivia</option><option value="karaoke">Karaoke</option></select></div>
+        </div>
+        <div class="table-wrap" role="region" aria-label="Game comparison table" tabindex="0">
+            <table class="cmp" role="table" aria-labelledby="h-compare">
+                <thead role="rowgroup">
+                    <tr role="row">
+                        <td role="cell"></td>
+                        <th role="columnheader" scope="col" data-g="linkedup" class="g-linkedup"><span aria-hidden="true">🔗</span>Linked Up</th>
+                        <th role="columnheader" scope="col" data-g="musicbingo" class="g-musicbingo"><span aria-hidden="true">🎵</span>Music Bingo</th>
+                        <th role="columnheader" scope="col" data-g="offthetop" class="g-offthetop"><span aria-hidden="true">💭</span>Off the Top</th>
+                        <th role="columnheader" scope="col" data-g="surveysays" class="g-surveysays"><span aria-hidden="true">🎯</span>Survey Says</th>
+                        <th role="columnheader" scope="col" data-g="trivia" class="g-trivia"><span aria-hidden="true">🧠</span>Trivia</th>
+                        <th role="columnheader" scope="col" data-g="karaoke" class="g-karaoke"><span aria-hidden="true">🎤</span>Karaoke</th>
+                    </tr>
+                </thead>
+                <tbody role="rowgroup">
+                    <tr role="row">
+                        <th role="rowheader" scope="row">Format</th>
+                        <td role="cell" data-g="linkedup">Word-chain puzzle race</td>
+                        <td role="cell" data-g="musicbingo">Paper bingo with music</td>
+                        <td role="cell" data-g="offthetop">First-letter survey race</td>
+                        <td role="cell" data-g="surveysays">Survey-based guessing</td>
+                        <td role="cell" data-g="trivia">Question &amp; answer trivia</td>
+                        <td role="cell" data-g="karaoke">Live singing performances</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">Answer Style</th>
+                        <td role="cell" data-g="linkedup">Type the hidden words on phones</td>
+                        <td role="cell" data-g="musicbingo">Dab the card when you hear it</td>
+                        <td role="cell" data-g="offthetop">Type the masked answers on phones</td>
+                        <td role="cell" data-g="surveysays">Open-ended on phones</td>
+                        <td role="cell" data-g="trivia">Open-ended or multiple choice</td>
+                        <td role="cell" data-g="karaoke">Pick your song, sing your heart out</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">QR Code Join</th>
+                        <td role="cell" data-g="linkedup" class="chk"><span aria-hidden="true">✓</span><span class="vh">Yes</span></td>
+                        <td role="cell" data-g="musicbingo"><span aria-hidden="true">—</span><span class="vh">No</span></td>
+                        <td role="cell" data-g="offthetop" class="chk"><span aria-hidden="true">✓</span><span class="vh">Yes</span></td>
+                        <td role="cell" data-g="surveysays" class="chk"><span aria-hidden="true">✓</span><span class="vh">Yes</span></td>
+                        <td role="cell" data-g="trivia" class="chk"><span aria-hidden="true">✓</span><span class="vh">Yes</span></td>
+                        <td role="cell" data-g="karaoke" class="chk"><span aria-hidden="true">✓</span><span class="vh">Yes</span></td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">TV / Big Screen</th>
+                        <td role="cell" data-g="linkedup">Cascading chain reveals</td>
+                        <td role="cell" data-g="musicbingo">Custom music visualizer + "Now Playing"</td>
+                        <td role="cell" data-g="offthetop">Seven-slot board fills live</td>
+                        <td role="cell" data-g="surveysays">Dramatic answer reveals</td>
+                        <td role="cell" data-g="trivia">Live leaderboard display</td>
+                        <td role="cell" data-g="karaoke">Lyrics + live singer queue</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">Custom Content</th>
+                        <td role="cell" data-g="linkedup">Custom chains for any theme</td>
+                        <td role="cell" data-g="musicbingo">Custom playlists for any era or theme</td>
+                        <td role="cell" data-g="offthetop">Custom prompts for any theme</td>
+                        <td role="cell" data-g="surveysays">Custom surveys for any theme</td>
+                        <td role="cell" data-g="trivia">Custom categories &amp; questions</td>
+                        <td role="cell" data-g="karaoke">Curated songbooks for any era or theme</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">Best For</th>
+                        <td role="cell" data-g="linkedup">Word lovers; nobody gets eliminated</td>
+                        <td role="cell" data-g="musicbingo">Social nights, weddings, mixed crowds</td>
+                        <td role="cell" data-g="offthetop">Quick guessers; nobody's eliminated</td>
+                        <td role="cell" data-g="surveysays">High energy, crowd interaction</td>
+                        <td role="cell" data-g="trivia">Classic trivia lovers, competition</td>
+                        <td role="cell" data-g="karaoke">Birthdays, parties, anyone ready to perform</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">Crowd Vibe</th>
+                        <td role="cell" data-g="linkedup">Clever, collaborative, inclusive</td>
+                        <td role="cell" data-g="musicbingo">Nostalgic, unplugged, sing-along</td>
+                        <td role="cell" data-g="offthetop">Fast, punchy, inclusive</td>
+                        <td role="cell" data-g="surveysays">Loud, chaotic, hilarious</td>
+                        <td role="cell" data-g="trivia">Competitive, strategic, focused</td>
+                        <td role="cell" data-g="karaoke">Celebratory, loud, all-in sing-alongs</td>
+                    </tr>
+                    <tr role="row">
+                        <th role="rowheader" scope="row">Full details</th>
+                        <td role="cell" data-g="linkedup" class="g-linkedup"><a href="#linked-up">See Linked Up</a></td>
+                        <td role="cell" data-g="musicbingo" class="g-musicbingo"><a href="#music-bingo">See Music Bingo</a></td>
+                        <td role="cell" data-g="offthetop" class="g-offthetop"><a href="#off-the-top">See Off the Top</a></td>
+                        <td role="cell" data-g="surveysays" class="g-surveysays"><a href="#survey-says">See Survey Says</a></td>
+                        <td role="cell" data-g="trivia" class="g-trivia"><a href="#trivia">See Trivia</a></td>
+                        <td role="cell" data-g="karaoke" class="g-karaoke"><a href="#karaoke">See Karaoke</a></td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </div>
 </section>
 
 <!-- GAMES -->
-<section class="section" id="games">
+<section class="section" aria-label="Game details">
     <div class="section-inner">
-        <div class="section-label">Our Games</div>
-        <h2 class="section-title">Crowd Favorites to Meet Your Needs.</h2>
-        <p class="section-subtitle">From classic trivia to old-school music bingo to survey-style showdowns and live karaoke, we've got the game — and the crew — to make your night legendary.</p>
-
         <div class="game-showcase">
 
-            <!-- LINKED UP -->
-            <div class="game-card game-card--linkedup fi">
+            <article class="game-card game-card--linkedup game-card--wide g-linkedup" id="linked-up">
                 <div class="game-header">
-                    <div class="game-icon game-icon--linkedup">🔗</div>
-                    <div>
-                        <h2><span class="linkedup-color">Linked Up</span></h2>
+                    <span class="disc" aria-hidden="true">🔗</span>
+                    <h3>Linked Up</h3>
+                    <span class="game-credit">Inspired by Chain Reaction</span>
+                </div>
+                <div class="game-body">
+                    <div class="game-intro">
                         <p class="game-tagline">Two words given. Four hidden. One chain to crack.</p>
-                        <span class="game-credit linkedup-color">Inspired by Chain Reaction</span>
+                        <div>
+                            <p class="game-desc">A chain of six words where every neighbor connects — HONEY·MOON, MOON·LIGHT, LIGHT·HOUSE. The first and last words are on the board; the four in the middle are blank. Teams race to fill them in on their phones, and each correct link snaps into place live on the big screen. Rounds climb in difficulty and finish with a double-or-nothing Final Chain — and nobody ever gets eliminated.</p>
+                            <div class="game-actions">
+                                <a href="https://gamenightguild.net/#contact" class="btn-primary">Book Your Event &rarr;</a>
+                                <a href="#compare" class="text-link" data-compare="linkedup">Compare<span class="vh"> Linked Up</span></a>
+                                <a href="#games" class="text-link">All games</a>
+                            </div>
+                        </div>
                     </div>
+                    <div class="shots shots--tv">
+                        <a class="shot shot--phone" href="images/linkedup-join.jpeg" style="--ar: 0.588"><img src="images/linkedup-join.jpeg" width="1058" height="1800" alt="Linked Up team join screen" loading="lazy" decoding="async"><span class="vh"> (view larger)</span></a>
+                        <a class="shot shot--phone" href="images/linkedup-chain.jpeg" style="--ar: 0.461"><img src="images/linkedup-chain.jpeg" width="830" height="1800" alt="Linked Up chain — player view" loading="lazy" decoding="async"><span class="vh"> (view larger)</span></a>
+                        <a class="shot shot--tv" href="images/linkedup-board.jpeg" style="--ar: 1.778"><img src="images/linkedup-board.jpeg" width="1600" height="900" alt="Linked Up big-screen chain board" loading="lazy" decoding="async"><span class="vh"> (view larger)</span></a>
+                    </div>
+                    <div class="features-wrap">
+                        <details class="fold" open>
+                            <summary><h4>Linked Up features</h4></summary>
+                            <div class="features">
+                                <div class="feat"><span class="ico" aria-hidden="true">📱</span><h5>Scan &amp; Play</h5><p>QR code or a four-letter code and you're in. Any phone browser — no app, no account, ever.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🔒</span><h5>Locks In Live</h5><p>Type a hidden word and it locks the instant it's right — no submit button. The host's grid lights up in real time.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">📈</span><h5>Climbing Difficulty</h5><p>Each chain is a little tougher than the last, building to a double-or-nothing Final Chain worth double the points.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">📺</span><h5>Big-Screen Board</h5><p>The whole room follows along on a TV, with a cascading top-to-bottom reveal every time a chain is locked.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🤝</span><h5>Nobody's Out</h5><p>No eliminations — every team plays every round, and the night ends on a champions podium.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🎨</span><h5>Custom Chains</h5><p>We can build chains around your crowd — local landmarks, inside jokes, theme nights. The host runs it all from a laptop.</p></div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </article>
+
+            <article class="game-card game-card--musicbingo game-card--side g-musicbingo" id="music-bingo">
+                <div class="game-header">
+                    <span class="disc" aria-hidden="true">🎵</span>
+                    <h3>Music Bingo</h3>
                 </div>
                 <div class="game-body">
-                    <p class="game-desc">A chain of six words where every neighbor connects — HONEY·MOON, MOON·LIGHT, LIGHT·HOUSE. The first and last words are on the board; the four in the middle are blank. Teams race to fill them in on their phones, and each correct link snaps into place live on the big screen. Rounds climb in difficulty and finish with a double-or-nothing Final Chain — and nobody ever gets eliminated.</p>
-
-                    <div class="features">
-                        <div class="feat">
-                            <span class="ico">📱</span>
-                            <h4>Scan &amp; Play</h4>
-                            <p>QR code or a four-letter code and you're in. Any phone browser — no app, no account, ever.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🔒</span>
-                            <h4>Locks In Live</h4>
-                            <p>Type a hidden word and it locks the instant it's right — no submit button. The host's grid lights up in real time.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">📈</span>
-                            <h4>Climbing Difficulty</h4>
-                            <p>Each chain is a little tougher than the last, building to a double-or-nothing Final Chain worth double the points.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">📺</span>
-                            <h4>Big-Screen Board</h4>
-                            <p>The whole room follows along on a TV, with a cascading top-to-bottom reveal every time a chain is locked.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🤝</span>
-                            <h4>Nobody's Out</h4>
-                            <p>No eliminations — every team plays every round, and the night ends on a champions podium.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🎨</span>
-                            <h4>Custom Chains</h4>
-                            <p>We can build chains around your crowd — local landmarks, inside jokes, theme nights. The host runs it all from a laptop.</p>
-                        </div>
-                    </div>
-
-                    <div class="shots">
-                        <div class="phone phone--has-img"><div class="phone-inner"><div class="phone-notch"></div><img src="images/linkedup-join.jpeg" alt="Linked Up team join screen"></div></div>
-                        <div class="phone phone--has-img"><div class="phone-inner"><div class="phone-notch"></div><img src="images/linkedup-chain.jpeg" alt="Linked Up chain — player view"></div></div>
-                        <div class="tv-frame"><img src="images/linkedup-board.jpeg" alt="Linked Up big-screen chain board"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- MUSIC BINGO -->
-            <div class="game-card game-card--musicbingo fi">
-                <div class="game-header">
-                    <div class="game-icon game-icon--musicbingo">🎵</div>
-                    <div>
-                        <h2><span class="musicbingo-color">Music Bingo</span></h2>
+                    <div class="game-intro">
                         <p class="game-tagline">No Apps. No Screens. Just Music and Markers.</p>
+                        <div>
+                            <p class="game-desc">Old-school paper bingo, new-school playlist. Players get a printed card filled with song titles, grab a dabber, and listen as the host spins a curated playlist. Hear a song on your card? Dab it. Fill a line and shout BINGO. It's the analog break your crowd didn't know they needed — pure social, tactile fun that gets every phone face-down on the table. The only screen? Our custom music visualizer up on the big TV, pulsing to every track.</p>
+                            <div class="game-actions">
+                                <a href="https://gamenightguild.net/#contact" class="btn-primary">Book Your Event &rarr;</a>
+                                <a href="#compare" class="text-link" data-compare="musicbingo">Compare<span class="vh"> Music Bingo</span></a>
+                                <a href="#games" class="text-link">All games</a>
+                            </div>
+                        </div>
                     </div>
+                    <div class="bingo-card" aria-hidden="true">
+<div class="bingo-header">
+<span>M</span><span>U</span><span>S</span><span>I</span><span>C</span>
+</div>
+<div class="bingo-grid">
+<div class="bingo-cell bingo-cell--dabbed">Sweet Caroline</div>
+<div class="bingo-cell">Billie Jean</div>
+<div class="bingo-cell">Dancing Queen</div>
+<div class="bingo-cell">Mr. Brightside</div>
+<div class="bingo-cell">Livin' on a Prayer</div>
+<div class="bingo-cell">Crazy in Love</div>
+<div class="bingo-cell bingo-cell--dabbed">Hey Ya!</div>
+<div class="bingo-cell">Wonderwall</div>
+<div class="bingo-cell">Shake It Off</div>
+<div class="bingo-cell">Africa</div>
+<div class="bingo-cell">Jolene</div>
+<div class="bingo-cell">Smells Like Teen Spirit</div>
+<div class="bingo-cell bingo-cell--free">🎵</div>
+<div class="bingo-cell bingo-cell--dabbed">I Want It That Way</div>
+<div class="bingo-cell">Uptown Funk</div>
+<div class="bingo-cell">Don't Stop Believin'</div>
+<div class="bingo-cell">Take On Me</div>
+<div class="bingo-cell">Bohemian Rhapsody</div>
+<div class="bingo-cell bingo-cell--dabbed">Mamma Mia</div>
+<div class="bingo-cell">Rolling in the Deep</div>
+<div class="bingo-cell">September</div>
+<div class="bingo-cell">Ring of Fire</div>
+<div class="bingo-cell">Since U Been Gone</div>
+<div class="bingo-cell">Toxic</div>
+<div class="bingo-cell bingo-cell--dabbed">Mr. Blue Sky</div>
+</div>
+</div>
+                    <div class="features-wrap">
+                        <details class="fold" open>
+                            <summary><h4>Music Bingo features</h4></summary>
+                            <div class="features">
+                                <div class="feat"><span class="ico" aria-hidden="true">📝</span><h5>Paper Cards &amp; Dabbers</h5><p>Classic bingo feel. Every player gets a unique card and a colorful dabber — no downloads, no setup, no tech learning curve.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🎧</span><h5>Curated Playlists</h5><p>80s, 90s, country, divas, one-hit wonders, decade mixes — pick the vibe and we'll build the set.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🎤</span><h5>Host-Led Energy</h5><p>A live emcee spins the tracks, calls the winners, and keeps the room singing along between rounds.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">📺</span><h5>Big-Screen Visualizer</h5><p>Our custom visualizer software hooks straight into your TV — or we bring the screen. Reactive visuals and now-playing titles pulse to the beat, so the only screen in the room is the one everyone watches together.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🎨</span><h5>Themed Nights</h5><p>Wedding eras, birthday decades, corporate throwbacks — custom playlists tailored to your crowd.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🏆</span><h5>Classic Bingo Rounds</h5><p>Single line, four corners, blackout — rotate patterns between rounds to keep every player in the game.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🙌</span><h5>Social &amp; Nostalgic</h5><p>The rare game night where phones stay down. Everyone's singing, dabbing, and laughing together.</p></div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </article>
+
+            <article class="game-card game-card--offthetop game-card--wide g-offthetop" id="off-the-top">
+                <div class="game-header">
+                    <span class="disc" aria-hidden="true">💭</span>
+                    <h3>Off the Top</h3>
+                    <span class="game-credit">Inspired by America Says</span>
                 </div>
                 <div class="game-body">
-                    <p class="game-desc">Old-school paper bingo, new-school playlist. Players get a printed card filled with song titles, grab a dabber, and listen as the host spins a curated playlist. Hear a song on your card? Dab it. Fill a line and shout BINGO. It's the analog break your crowd didn't know they needed — pure social, tactile fun that gets every phone face-down on the table. The only screen? Our custom music visualizer up on the big TV, pulsing to every track.</p>
-
-                    <div class="features">
-                        <div class="feat">
-                            <span class="ico">📝</span>
-                            <h4>Paper Cards &amp; Dabbers</h4>
-                            <p>Classic bingo feel. Every player gets a unique card and a colorful dabber — no downloads, no setup, no tech learning curve.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🎧</span>
-                            <h4>Curated Playlists</h4>
-                            <p>80s, 90s, country, divas, one-hit wonders, decade mixes — pick the vibe and we'll build the set.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🎤</span>
-                            <h4>Host-Led Energy</h4>
-                            <p>A live emcee spins the tracks, calls the winners, and keeps the room singing along between rounds.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">📺</span>
-                            <h4>Big-Screen Visualizer</h4>
-                            <p>Our custom visualizer software hooks straight into your TV — or we bring the screen. Reactive visuals and now-playing titles pulse to the beat, so the only screen in the room is the one everyone watches together.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🎨</span>
-                            <h4>Themed Nights</h4>
-                            <p>Wedding eras, birthday decades, corporate throwbacks — custom playlists tailored to your crowd.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🏆</span>
-                            <h4>Classic Bingo Rounds</h4>
-                            <p>Single line, four corners, blackout — rotate patterns between rounds to keep every player in the game.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🙌</span>
-                            <h4>Social &amp; Nostalgic</h4>
-                            <p>The rare game night where phones stay down. Everyone's singing, dabbing, and laughing together.</p>
-                        </div>
-                    </div>
-
-                    <div class="bingo-wrap" aria-hidden="true">
-                        <div class="notes">
-                            <span class="note">&#9834;</span>
-                            <span class="note">&#9835;</span>
-                            <span class="note">&#9836;</span>
-                            <span class="note">&#9834;</span>
-                        </div>
-                        <div class="bingo-card">
-                            <div class="bingo-header">
-                                <span>M</span><span>U</span><span>S</span><span>I</span><span>C</span>
-                            </div>
-                            <div class="bingo-grid">
-                                <div class="bingo-cell bingo-cell--dabbed">Sweet Caroline</div>
-                                <div class="bingo-cell">Billie Jean</div>
-                                <div class="bingo-cell">Dancing Queen</div>
-                                <div class="bingo-cell">Mr. Brightside</div>
-                                <div class="bingo-cell">Livin' on a Prayer</div>
-
-                                <div class="bingo-cell">Crazy in Love</div>
-                                <div class="bingo-cell bingo-cell--dabbed">Hey Ya!</div>
-                                <div class="bingo-cell">Wonderwall</div>
-                                <div class="bingo-cell">Shake It Off</div>
-                                <div class="bingo-cell">Africa</div>
-
-                                <div class="bingo-cell">Jolene</div>
-                                <div class="bingo-cell">Smells Like Teen Spirit</div>
-                                <div class="bingo-cell bingo-cell--free">&#127925;</div>
-                                <div class="bingo-cell bingo-cell--dabbed">I Want It That Way</div>
-                                <div class="bingo-cell">Uptown Funk</div>
-
-                                <div class="bingo-cell">Don't Stop Believin'</div>
-                                <div class="bingo-cell">Take On Me</div>
-                                <div class="bingo-cell">Bohemian Rhapsody</div>
-                                <div class="bingo-cell bingo-cell--dabbed">Mamma Mia</div>
-                                <div class="bingo-cell">Rolling in the Deep</div>
-
-                                <div class="bingo-cell">September</div>
-                                <div class="bingo-cell">Ring of Fire</div>
-                                <div class="bingo-cell">Since U Been Gone</div>
-                                <div class="bingo-cell">Toxic</div>
-                                <div class="bingo-cell bingo-cell--dabbed">Mr. Blue Sky</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- OFF THE TOP -->
-            <div class="game-card game-card--offthetop fi">
-                <div class="game-header">
-                    <div class="game-icon game-icon--offthetop">💭</div>
-                    <div>
-                        <h2><span class="offthetop-color">Off the Top</span></h2>
+                    <div class="game-intro">
                         <p class="game-tagline">Seven answers. First letters only. Beat the clock.</p>
-                        <span class="game-credit offthetop-color">Inspired by America Says</span>
+                        <div>
+                            <p class="game-desc">A fill-in-the-blank prompt with seven top survey answers — the kind of question where everyone at the table has a guess. The board reveals the first letter of each answer and masks the rest; teams race to type them on their phones, and every slot locks the instant a team nails it. Stuck tables can spend points to buy a hint letter. Questions climb in difficulty and finish with a double-or-nothing Final — and nobody ever gets eliminated.</p>
+                            <div class="game-actions">
+                                <a href="https://gamenightguild.net/#contact" class="btn-primary">Book Your Event &rarr;</a>
+                                <a href="#compare" class="text-link" data-compare="offthetop">Compare<span class="vh"> Off the Top</span></a>
+                                <a href="#games" class="text-link">All games</a>
+                            </div>
+                        </div>
                     </div>
+                    <div class="shots shots--tv">
+                        <a class="shot shot--phone" href="images/offthetop-join.jpeg" style="--ar: 0.589"><img src="images/offthetop-join.jpeg" width="1061" height="1800" alt="Off the Top team join screen" loading="lazy" decoding="async"><span class="vh"> (view larger)</span></a>
+                        <a class="shot shot--phone" href="images/offthetop-board.jpeg" style="--ar: 0.461"><img src="images/offthetop-board.jpeg" width="830" height="1800" alt="Off the Top board — player view" loading="lazy" decoding="async"><span class="vh"> (view larger)</span></a>
+                        <a class="shot shot--tv" href="images/offthetop-bigscreen.jpeg" style="--ar: 1.778"><img src="images/offthetop-bigscreen.jpeg" width="1600" height="900" alt="Off the Top big-screen answer board" loading="lazy" decoding="async"><span class="vh"> (view larger)</span></a>
+                    </div>
+                    <div class="features-wrap">
+                        <details class="fold" open>
+                            <summary><h4>Off the Top features</h4></summary>
+                            <div class="features">
+                                <div class="feat"><span class="ico" aria-hidden="true">📱</span><h5>Scan &amp; Play</h5><p>QR code or a four-letter code and you're in. Any phone browser — no app, no account, ever.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🔓</span><h5>Locks On Sight</h5><p>Type an answer and the matching slot locks the moment you nail it — no submit button, no waiting your turn.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">💡</span><h5>Buy a Hint</h5><p>Stuck on the board? Spend a few points to reveal another letter and keep your table in the hunt.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">📺</span><h5>Big-Screen Board</h5><p>The whole room watches the seven-slot board fill in live, one satisfying reveal at a time.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">📈</span><h5>Climbing Difficulty</h5><p>Questions get tougher as the night goes on, building to a double-or-nothing Final worth double the points.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🤝</span><h5>Nobody's Out</h5><p>No eliminations — every team plays every question, and the night ends on a champions podium.</p></div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </article>
+
+            <article class="game-card game-card--surveysays game-card--side g-surveysays" id="survey-says">
+                <div class="game-header">
+                    <span class="disc" aria-hidden="true">🎯</span>
+                    <h3>Survey Says</h3>
+                    <span class="game-credit">Inspired by Family Feud</span>
                 </div>
                 <div class="game-body">
-                    <p class="game-desc">A fill-in-the-blank prompt with seven top survey answers — the kind of question where everyone at the table has a guess. The board reveals the first letter of each answer and masks the rest; teams race to type them on their phones, and every slot locks the instant a team nails it. Stuck tables can spend points to buy a hint letter. Questions climb in difficulty and finish with a double-or-nothing Final — and nobody ever gets eliminated.</p>
-
-                    <div class="features">
-                        <div class="feat">
-                            <span class="ico">📱</span>
-                            <h4>Scan &amp; Play</h4>
-                            <p>QR code or a four-letter code and you're in. Any phone browser — no app, no account, ever.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🔓</span>
-                            <h4>Locks On Sight</h4>
-                            <p>Type an answer and the matching slot locks the moment you nail it — no submit button, no waiting your turn.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">💡</span>
-                            <h4>Buy a Hint</h4>
-                            <p>Stuck on the board? Spend a few points to reveal another letter and keep your table in the hunt.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">📺</span>
-                            <h4>Big-Screen Board</h4>
-                            <p>The whole room watches the seven-slot board fill in live, one satisfying reveal at a time.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">📈</span>
-                            <h4>Climbing Difficulty</h4>
-                            <p>Questions get tougher as the night goes on, building to a double-or-nothing Final worth double the points.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🤝</span>
-                            <h4>Nobody's Out</h4>
-                            <p>No eliminations — every team plays every question, and the night ends on a champions podium.</p>
-                        </div>
-                    </div>
-
-                    <div class="shots">
-                        <div class="phone phone--has-img"><div class="phone-inner"><div class="phone-notch"></div><img src="images/offthetop-join.jpeg" alt="Off the Top team join screen"></div></div>
-                        <div class="phone phone--has-img"><div class="phone-inner"><div class="phone-notch"></div><img src="images/offthetop-board.jpeg" alt="Off the Top board — player view"></div></div>
-                        <div class="tv-frame"><img src="images/offthetop-bigscreen.jpeg" alt="Off the Top big-screen answer board"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SURVEY SAYS -->
-            <div class="game-card game-card--surveysays fi">
-                <div class="game-header">
-                    <div class="game-icon game-icon--surveysays">🎯</div>
-                    <div>
-                        <h2><span class="surveysays-color">Survey Says</span></h2>
+                    <div class="game-intro">
                         <p class="game-tagline">Guess the top survey answers. Run the board.</p>
-                        <span class="game-credit surveysays-color">Inspired by Family Feud</span>
+                        <div>
+                            <p class="game-desc">Teams compete to guess the top answers from real surveys — just like the show, but designed for pubs, breweries, and community events. High-energy rounds of guessing, live reveals on the big screen, and enough trash talk to fill the room. The host runs the show while our software keeps everything moving behind the scenes.</p>
+                            <div class="game-actions">
+                                <a href="https://gamenightguild.net/#contact" class="btn-primary">Book Your Event &rarr;</a>
+                                <a href="#compare" class="text-link" data-compare="surveysays">Compare<span class="vh"> Survey Says</span></a>
+                                <a href="#games" class="text-link">All games</a>
+                            </div>
+                        </div>
                     </div>
+                    <div class="shots shots--phones">
+                        <a class="shot shot--phone" href="images/surveysays-join.jpeg" style="--ar: 0.578"><img src="images/surveysays-join.jpeg" width="1041" height="1800" alt="Survey Says: Team Join Screen" loading="lazy" decoding="async"><span class="vh"> (view larger)</span></a>
+                        <a class="shot shot--phone" href="images/surveysays-answer.jpeg" style="--ar: 0.577"><img src="images/surveysays-answer.jpeg" width="1039" height="1800" alt="Survey Says: Answer Entry" loading="lazy" decoding="async"><span class="vh"> (view larger)</span></a>
+                        <a class="shot shot--phone" href="images/surveysays-scoreboard.jpeg" style="--ar: 0.589"><img src="images/surveysays-scoreboard.jpeg" width="1060" height="1800" alt="Survey Says: Live Scoreboard" loading="lazy" decoding="async"><span class="vh"> (view larger)</span></a>
+                    </div>
+                    <div class="features-wrap">
+                        <details class="fold" open>
+                            <summary><h4>Survey Says features</h4></summary>
+                            <div class="features">
+                                <div class="feat"><span class="ico" aria-hidden="true">📱</span><h5>Scan &amp; Play</h5><p>Teams join instantly via QR code on their phones. No app download, no account creation. Scan, name your team, done.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">📺</span><h5>TV Board Reveals</h5><p>Dramatic answer reveals on the big screen — crowd reactions are half the fun. Just like the real show.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🔗</span><h5>Stay Connected</h5><p>Players stay connected all game — even if they switch apps or lock their phone. Pick up right where you left off.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🎨</span><h5>Themed Nights</h5><p>Custom surveys for any theme — 80s nostalgia, sports, holidays, or your venue's personality. We'll make it yours.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🔄</span><h5>Real-Time Updates</h5><p>Scores, rounds, and standings update live across every device. No refreshing, no waiting — just seamless play.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🏆</span><h5>Competitive &amp; Fun</h5><p>Ranked answers are worth different points. Strategy matters — do you go for #1 or play it safe?</p></div>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </article>
+
+            <article class="game-card game-card--trivia game-card--side g-trivia" id="trivia">
+                <div class="game-header">
+                    <span class="disc" aria-hidden="true">🧠</span>
+                    <h3>Trivia</h3>
                 </div>
                 <div class="game-body">
-                    <p class="game-desc">Teams compete to guess the top answers from real surveys — just like the show, but designed for pubs, breweries, and community events. High-energy rounds of guessing, live reveals on the big screen, and enough trash talk to fill the room. The host runs the show while our software keeps everything moving behind the scenes.</p>
-
-                    <div class="features">
-                        <div class="feat">
-                            <span class="ico">📱</span>
-                            <h4>Scan &amp; Play</h4>
-                            <p>Teams join instantly via QR code on their phones. No app download, no account creation. Scan, name your team, done.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">📺</span>
-                            <h4>TV Board Reveals</h4>
-                            <p>Dramatic answer reveals on the big screen — crowd reactions are half the fun. Just like the real show.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🔗</span>
-                            <h4>Stay Connected</h4>
-                            <p>Players stay connected all game — even if they switch apps or lock their phone. Pick up right where you left off.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🎨</span>
-                            <h4>Themed Nights</h4>
-                            <p>Custom surveys for any theme — 80s nostalgia, sports, holidays, or your venue's personality. We'll make it yours.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🔄</span>
-                            <h4>Real-Time Updates</h4>
-                            <p>Scores, rounds, and standings update live across every device. No refreshing, no waiting — just seamless play.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🏆</span>
-                            <h4>Competitive &amp; Fun</h4>
-                            <p>Ranked answers are worth different points. Strategy matters — do you go for #1 or play it safe?</p>
-                        </div>
-                    </div>
-
-                    <div class="phones">
-                        <div class="phone phone--has-img"><div class="phone-inner"><div class="phone-notch"></div><img src="images/surveysays-join.jpeg" alt="Team Join Screen"></div></div>
-                        <div class="phone phone--has-img"><div class="phone-inner"><div class="phone-notch"></div><img src="images/surveysays-answer.jpeg" alt="Answer Entry"></div></div>
-                        <div class="phone phone--has-img"><div class="phone-inner"><div class="phone-notch"></div><img src="images/surveysays-scoreboard.jpeg" alt="Live Scoreboard"></div></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TRIVIA -->
-            <div class="game-card game-card--trivia fi">
-                <div class="game-header">
-                    <div class="game-icon game-icon--trivia">🧠</div>
-                    <div>
-                        <h2><span class="trivia-color">Trivia</span></h2>
+                    <div class="game-intro">
                         <p class="game-tagline">Themed rounds. Tough questions. One team walks away bragging.</p>
+                        <div>
+                            <p class="game-desc">Classic trivia, upgraded. Themed rounds of questions — from pop culture to history to the weird stuff nobody expects. Teams answer on their phones, our software handles scoring, and a live leaderboard keeps the competition fierce. Choose open-ended questions for the purists or multiple choice for faster-paced nights.</p>
+                            <div class="game-actions">
+                                <a href="https://gamenightguild.net/#contact" class="btn-primary">Book Your Event &rarr;</a>
+                                <a href="#compare" class="text-link" data-compare="trivia">Compare<span class="vh"> Trivia</span></a>
+                                <a href="#games" class="text-link">All games</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="shots shots--phones">
+                        <a class="shot shot--phone" href="images/trivia-join.jpeg" style="--ar: 0.587"><img src="images/trivia-join.jpeg" width="1057" height="1800" alt="Trivia: Team Join Screen" loading="lazy" decoding="async"><span class="vh"> (view larger)</span></a>
+                        <a class="shot shot--phone" href="images/trivia-question.jpeg" style="--ar: 0.642"><img src="images/trivia-question.jpeg" width="1155" height="1800" alt="Trivia: Question View" loading="lazy" decoding="async"><span class="vh"> (view larger)</span></a>
+                        <a class="shot shot--phone" href="images/trivia-leaderboard.jpeg" style="--ar: 0.617"><img src="images/trivia-leaderboard.jpeg" width="1111" height="1800" alt="Trivia: Leaderboard" loading="lazy" decoding="async"><span class="vh"> (view larger)</span></a>
+                    </div>
+                    <div class="features-wrap">
+                        <details class="fold" open>
+                            <summary><h4>Trivia features</h4></summary>
+                            <div class="features">
+                                <div class="feat"><span class="ico" aria-hidden="true">📱</span><h5>Scan &amp; Play</h5><p>Same frictionless entry — QR code, team name, done. Works on any phone browser, no downloads ever.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🎲</span><h5>Multiple Choice Mode</h5><p>Auto-scored on submission — perfect for fast rounds. Or go open-ended for the real trivia heads.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🔗</span><h5>Stay Connected</h5><p>Players stay connected all game — even if they switch apps or lock their phone. Pick up right where you left off.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🏅</span><h5>Live Leaderboard</h5><p>Real-time standings after every round. Watch the lead change and the rivalries build all night long.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">✨</span><h5>Endless Categories</h5><p>Need a theme night? We can build custom trivia in any category. 90s hip-hop? NC history? Cat facts? Done.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">📊</span><h5>Perfect Pacing</h5><p>Structured for a perfect-length game night. Enough rounds to crown a real winner without losing the crowd.</p></div>
+                            </div>
+                        </details>
                     </div>
                 </div>
-                <div class="game-body">
-                    <p class="game-desc">Classic trivia, upgraded. Themed rounds of questions — from pop culture to history to the weird stuff nobody expects. Teams answer on their phones, our software handles scoring, and a live leaderboard keeps the competition fierce. Choose open-ended questions for the purists or multiple choice for faster-paced nights.</p>
+            </article>
 
-                    <div class="features">
-                        <div class="feat">
-                            <span class="ico">📱</span>
-                            <h4>Scan &amp; Play</h4>
-                            <p>Same frictionless entry — QR code, team name, done. Works on any phone browser, no downloads ever.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🎲</span>
-                            <h4>Multiple Choice Mode</h4>
-                            <p>Auto-scored on submission — perfect for fast rounds. Or go open-ended for the real trivia heads.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🔗</span>
-                            <h4>Stay Connected</h4>
-                            <p>Players stay connected all game — even if they switch apps or lock their phone. Pick up right where you left off.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🏅</span>
-                            <h4>Live Leaderboard</h4>
-                            <p>Real-time standings after every round. Watch the lead change and the rivalries build all night long.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">✨</span>
-                            <h4>Endless Categories</h4>
-                            <p>Need a theme night? We can build custom trivia in any category. 90s hip-hop? NC history? Cat facts? Done.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">📊</span>
-                            <h4>Perfect Pacing</h4>
-                            <p>Structured for a perfect-length game night. Enough rounds to crown a real winner without losing the crowd.</p>
-                        </div>
-                    </div>
-
-                    <div class="phones">
-                        <div class="phone phone--has-img"><div class="phone-inner"><div class="phone-notch"></div><img src="images/trivia-join.jpeg" alt="Team Join Screen"></div></div>
-                        <div class="phone phone--has-img"><div class="phone-inner"><div class="phone-notch"></div><img src="images/trivia-question.jpeg" alt="Question View"></div></div>
-                        <div class="phone phone--has-img"><div class="phone-inner"><div class="phone-notch"></div><img src="images/trivia-leaderboard.jpeg" alt="Leaderboard"></div></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- KARAOKE -->
-            <div class="game-card game-card--karaoke fi">
+            <article class="game-card game-card--karaoke game-card--text g-karaoke" id="karaoke">
                 <div class="game-header">
-                    <div class="game-icon game-icon--karaoke">🎤</div>
-                    <div>
-                        <h2><span class="karaoke-color">Karaoke</span></h2>
-                        <p class="game-tagline">Live singing, smart queue, zero awkward waits.</p>
-                    </div>
+                    <span class="disc" aria-hidden="true">🎤</span>
+                    <h3>Karaoke</h3>
                 </div>
                 <div class="game-body">
-                    <p class="game-desc">Karaoke night, leveled up. Singers request any song right from their phones, the request drops straight into the host's queue, and they step up when their name is called. The big screen displays the current singer, the song, and who's up next — so everyone knows when they're on deck. Whether it's a brewery crowd looking to belt one out or a corporate party that needs a little chaos, our host runs the room while the tech keeps the queue moving.</p>
-
-                    <div class="features">
-                        <div class="feat">
-                            <span class="ico">📱</span>
-                            <h4>Request Any Song</h4>
-                            <p>No catalog to dig through — singers just send the song they want straight to the host, right from their phone.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">📋</span>
-                            <h4>Smart Queue</h4>
-                            <p>Singers see who's up and when they're up. No more "wait, am I next?" — the queue is transparent and live on the big screen.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">📺</span>
-                            <h4>On-Screen Lyrics</h4>
-                            <p>Pro karaoke display with synced lyrics on the big screen. Even first-timers can nail the words.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🎶</span>
-                            <h4>Any Era, Any Genre</h4>
-                            <p>Pop, country, rock, hip-hop, throwbacks — no genre limit. If your crowd wants to sing it, they can request it.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🎙️</span>
-                            <h4>Full AV &amp; Live Host</h4>
-                            <p>We bring the mics, the speakers, and a dedicated host to hype the room, call singers up, and keep the energy peaked.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🎨</span>
-                            <h4>Themed Nights</h4>
-                            <p>80s only, country anthems, divas, one-hit wonders — build a themed karaoke night that fits your crowd or the occasion.</p>
+                    <div class="game-intro">
+                        <p class="game-tagline">Live singing, smart queue, zero awkward waits.</p>
+                        <div>
+                            <p class="game-desc">Karaoke night, leveled up. Singers request any song right from their phones, the request drops straight into the host's queue, and they step up when their name is called. The big screen displays the current singer, the song, and who's up next — so everyone knows when they're on deck. Whether it's a brewery crowd looking to belt one out or a corporate party that needs a little chaos, our host runs the room while the tech keeps the queue moving.</p>
+                            <div class="game-actions">
+                                <a href="https://gamenightguild.net/#contact" class="btn-primary">Book Your Event &rarr;</a>
+                                <a href="#compare" class="text-link" data-compare="karaoke">Compare<span class="vh"> Karaoke</span></a>
+                                <a href="#games" class="text-link">All games</a>
+                            </div>
                         </div>
                     </div>
+                    <div class="features-wrap">
+                        <details class="fold" open>
+                            <summary><h4>Karaoke features</h4></summary>
+                            <div class="features">
+                                <div class="feat"><span class="ico" aria-hidden="true">📱</span><h5>Request Any Song</h5><p>No catalog to dig through — singers just send the song they want straight to the host, right from their phone.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">📋</span><h5>Smart Queue</h5><p>Singers see who's up and when they're up. No more "wait, am I next?" — the queue is transparent and live on the big screen.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">📺</span><h5>On-Screen Lyrics</h5><p>Pro karaoke display with synced lyrics on the big screen. Even first-timers can nail the words.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🎶</span><h5>Any Era, Any Genre</h5><p>Pop, country, rock, hip-hop, throwbacks — no genre limit. If your crowd wants to sing it, they can request it.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🎙️</span><h5>Full AV &amp; Live Host</h5><p>We bring the mics, the speakers, and a dedicated host to hype the room, call singers up, and keep the energy peaked.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🎨</span><h5>Themed Nights</h5><p>80s only, country anthems, divas, one-hit wonders — build a themed karaoke night that fits your crowd or the occasion.</p></div>
+                            </div>
+                        </details>
+                    </div>
                 </div>
-            </div>
+            </article>
 
         </div>
     </div>
 </section>
-
-<hr class="divider">
 
 <!-- GNG TOURNAMENTS -->
-<section class="section" id="tournaments">
+<section class="section section--deep" id="tournaments" aria-labelledby="h-tournaments">
     <div class="section-inner">
-        <div class="section-label">For Leagues &amp; Venues</div>
-        <h2 class="section-title">Run Your Own Tournament.</h2>
+        <p class="section-label">For Leagues &amp; Venues</p>
+        <h2 class="section-title" id="h-tournaments">Run Your Own Tournament.</h2>
         <p class="section-subtitle">Not a hosted game night — bracket software your venue runs itself. Run a live tournament from your phone while the bar watches the bracket on TV.</p>
-
-        <div class="game-showcase">
-            <div class="game-card game-card--tournaments fi">
+        <div class="game-showcase" style="margin-top: 2.5rem">
+            <article class="game-card game-card--tournaments game-card--wide g-tournaments" id="gng-tournaments">
                 <div class="game-header">
-                    <div class="game-icon game-icon--tournaments">🏆</div>
-                    <div>
-                        <h2><span class="tournaments-color">GNG Tournaments</span></h2>
-                        <p class="game-tagline">Run the night from your phone. The room watches the bracket on TV.</p>
-                    </div>
+                    <span class="disc" aria-hidden="true">🏆</span>
+                    <h3>GNG Tournaments</h3>
                 </div>
                 <div class="game-body">
-                    <p class="game-desc">GNG Tournaments turns a paper bracket into a live show. Enter your teams — solo players or pairs, or let the app draw them A/B and reveal the pairings on the TV — pick a format, and start. From there the night is a loop: the app offers the next match, you tap the winner, and it advances the bracket, drops losers where they belong, and surfaces whatever's ready to play next. Shuffleboard, cornhole, darts, or anything else you can crown a champion in.</p>
-
-                    <div class="features">
-                        <div class="feat">
-                            <span class="ico">📺</span>
-                            <h4>Big-Screen Board</h4>
-                            <p>A second screen for the room — no login, just open it on the pub's TV. On a big bracket a broadcast-style camera pans and zooms section by section so names read from across the room, with a minimap showing where you are.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">👆</span>
-                            <h4>Tap the Winner</h4>
-                            <p>A result is just a winner — tap it and the board moves on. Recording a score is optional, any result can be undone, and multiple matches run at once when more than one table is going.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🗂️</span>
-                            <h4>Nine Ways to Play</h4>
-                            <p>Seven formats plus two variants — from one-loss-and-out to Swiss and pool play. Two to twenty-four teams, solo players or pairs. Byes fill in automatically.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">📚</span>
-                            <h4>Saved Tournaments</h4>
-                            <p>Every night is stored, so a bracket can pause and resume days later. Finished tournaments stay on file to look back at, reopening to their champion screen.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">📊</span>
-                            <h4>Player Records</h4>
-                            <p>Wins, losses, win percentage, and tournament wins — split by season and lifetime, updating the moment a winner is tapped. Export any tournament, or the whole history, to CSV in one tap.</p>
-                        </div>
-                        <div class="feat">
-                            <span class="ico">🔒</span>
-                            <h4>Public Board, Private Controls</h4>
-                            <p>The TV board is open to the room and read-only; the host dashboard is PIN-locked. Scan a code on the laptop to take over hosting from your phone — no login to fumble.</p>
+                    <div class="game-intro">
+                        <p class="game-tagline">Run the night from your phone. The room watches the bracket on TV.</p>
+                        <div>
+                            <p class="game-desc">GNG Tournaments turns a paper bracket into a live show. Enter your teams — solo players or pairs, or let the app draw them A/B and reveal the pairings on the TV — pick a format, and start. From there the night is a loop: the app offers the next match, you tap the winner, and it advances the bracket, drops losers where they belong, and surfaces whatever's ready to play next. Shuffleboard, cornhole, darts, or anything else you can crown a champion in.</p>
+                            <div class="game-actions">
+                                <a href="#games" class="text-link">All games</a>
+                            </div>
                         </div>
                     </div>
-
-                    <h3 class="formats-head">Every Format, In Full</h3>
-                    <div class="formats">
-                        <div class="format">
-                            <h4>Single Elimination</h4>
-                            <p>One loss and you're out. Byes fill automatically for any team count that isn't a power of two.</p>
-                            <span class="format-meta">N − 1 games</span>
-                        </div>
-                        <div class="format">
-                            <h4>Double Elimination</h4>
-                            <p>Everyone gets two lives — lose once and you drop to the losers' bracket for a second chance. Includes the bracket-reset final if the losers' champion beats the undefeated finalist.</p>
-                            <span class="format-meta">2N − 2 games</span>
-                        </div>
-                        <div class="format">
-                            <h4>Triple Elimination</h4>
-                            <p>Three lives — nobody's out until their third loss. Runs the full tournament map, right through a final series that repeats until someone's third loss ends it.</p>
-                            <span class="format-meta">8 teams · 22 games</span>
-                        </div>
-                        <div class="format">
-                            <h4>Round Robin</h4>
-                            <p>Everyone plays everyone. Standings by record, with points as the tiebreaker when scores are recorded.</p>
-                            <span class="format-meta">N × (N − 1) ÷ 2 games</span>
-                        </div>
-                        <div class="format">
-                            <h4>King of the Table</h4>
-                            <p>Winner stays on, the queue rotates in, and the longest reign takes the night. No fixed end — play until closing time.</p>
-                            <span class="format-meta">Open-ended</span>
-                        </div>
-                        <div class="format">
-                            <h4>Swiss</h4>
-                            <p>Nobody's eliminated. Every round pairs you against someone with a similar record, so games stay competitive from first round to last — the best fit for a big field on a tight clock.</p>
-                            <span class="format-meta">4–24 teams · you set the rounds</span>
-                        </div>
-                        <div class="format">
-                            <h4>Pool Play → Bracket</h4>
-                            <p>Two tournaments in one night. The field splits into pools of three or four for round-robin play, then the top finishers advance into a single-elimination playoff.</p>
-                            <span class="format-meta">6–24 teams</span>
-                        </div>
-                        <div class="format">
-                            <h4>Double Round Robin</h4>
-                            <p>Everyone plays everyone twice. Doubles the sample size and settles the "we only lost because of one bad game" argument. Best for smaller fields.</p>
-                            <span class="format-meta">Variant of Round Robin · N × (N − 1) games</span>
-                        </div>
-                        <div class="format">
-                            <h4>Single Elimination + Consolation</h4>
-                            <p>First-round losers drop into their own bracket and play for a B-side title. Nobody drives out after one game, and there are two trophies at the end of the night.</p>
-                            <span class="format-meta">Variant of Single Elimination</span>
-                        </div>
+                    <div class="shots shots--tv">
+                        <a class="shot shot--phone" href="images/tournaments-live.jpeg" style="--ar: 0.462"><img src="images/tournaments-live.jpeg" width="832" height="1800" alt="GNG Tournaments: Host dashboard — Live tab" loading="lazy" decoding="async"><span class="vh"> (view larger)</span></a>
+                        <a class="shot shot--phone" href="images/tournaments-bracket.jpeg" style="--ar: 0.462"><img src="images/tournaments-bracket.jpeg" width="832" height="1800" alt="GNG Tournaments: Host dashboard — bracket view" loading="lazy" decoding="async"><span class="vh"> (view larger)</span></a>
+                        <a class="shot shot--tv" href="images/tournaments-board.jpeg" style="--ar: 1.778"><img src="images/tournaments-board.jpeg" width="1600" height="900" alt="GNG Tournaments: TV board — live bracket" loading="lazy" decoding="async"><span class="vh"> (view larger)</span></a>
                     </div>
-
-                    <div class="shots">
-                        <div class="phone phone--has-img"><div class="phone-inner"><div class="phone-notch"></div><img src="images/tournaments-live.jpeg" alt="Host dashboard — Live tab"></div></div>
-                        <div class="phone phone--has-img"><div class="phone-inner"><div class="phone-notch"></div><img src="images/tournaments-bracket.jpeg" alt="Host dashboard — bracket view"></div></div>
-                        <div class="tv-frame"><img src="images/tournaments-board.jpeg" alt="TV board — live bracket"></div>
+                    <div class="features-wrap">
+                        <details class="fold" open>
+                            <summary><h4>GNG Tournaments features</h4></summary>
+                            <div class="features">
+                                <div class="feat"><span class="ico" aria-hidden="true">📺</span><h5>Big-Screen Board</h5><p>A second screen for the room — no login, just open it on the pub's TV. On a big bracket a broadcast-style camera pans and zooms section by section so names read from across the room, with a minimap showing where you are.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">👆</span><h5>Tap the Winner</h5><p>A result is just a winner — tap it and the board moves on. Recording a score is optional, any result can be undone, and multiple matches run at once when more than one table is going.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🗂️</span><h5>Nine Ways to Play</h5><p>Seven formats plus two variants — from one-loss-and-out to Swiss and pool play. Two to twenty-four teams, solo players or pairs. Byes fill in automatically.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">📚</span><h5>Saved Tournaments</h5><p>Every night is stored, so a bracket can pause and resume days later. Finished tournaments stay on file to look back at, reopening to their champion screen.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">📊</span><h5>Player Records</h5><p>Wins, losses, win percentage, and tournament wins — split by season and lifetime, updating the moment a winner is tapped. Export any tournament, or the whole history, to CSV in one tap.</p></div>
+                                <div class="feat"><span class="ico" aria-hidden="true">🔒</span><h5>Public Board, Private Controls</h5><p>The TV board is open to the room and read-only; the host dashboard is PIN-locked. Scan a code on the laptop to take over hosting from your phone — no login to fumble.</p></div>
+                            </div>
+                        </details>
+                        <details class="fold" open>
+                            <summary><h4>Every Format, In Full</h4></summary>
+                            <div class="formats">
+                                <div class="format"><h5>Single Elimination</h5><p>One loss and you're out. Byes fill automatically for any team count that isn't a power of two.</p><span class="format-meta">N − 1 games</span></div>
+                                <div class="format"><h5>Double Elimination</h5><p>Everyone gets two lives — lose once and you drop to the losers' bracket for a second chance. Includes the bracket-reset final if the losers' champion beats the undefeated finalist.</p><span class="format-meta">2N − 2 games</span></div>
+                                <div class="format"><h5>Triple Elimination</h5><p>Three lives — nobody's out until their third loss. Runs the full tournament map, right through a final series that repeats until someone's third loss ends it.</p><span class="format-meta">8 teams · 22 games</span></div>
+                                <div class="format"><h5>Round Robin</h5><p>Everyone plays everyone. Standings by record, with points as the tiebreaker when scores are recorded.</p><span class="format-meta">N × (N − 1) ÷ 2 games</span></div>
+                                <div class="format"><h5>King of the Table</h5><p>Winner stays on, the queue rotates in, and the longest reign takes the night. No fixed end — play until closing time.</p><span class="format-meta">Open-ended</span></div>
+                                <div class="format"><h5>Swiss</h5><p>Nobody's eliminated. Every round pairs you against someone with a similar record, so games stay competitive from first round to last — the best fit for a big field on a tight clock.</p><span class="format-meta">4–24 teams · you set the rounds</span></div>
+                                <div class="format"><h5>Pool Play → Bracket</h5><p>Two tournaments in one night. The field splits into pools of three or four for round-robin play, then the top finishers advance into a single-elimination playoff.</p><span class="format-meta">6–24 teams</span></div>
+                                <div class="format"><h5>Double Round Robin</h5><p>Everyone plays everyone twice. Doubles the sample size and settles the "we only lost because of one bad game" argument. Best for smaller fields.</p><span class="format-meta">Variant of Round Robin · N × (N − 1) games</span></div>
+                                <div class="format"><h5>Single Elimination + Consolation</h5><p>First-round losers drop into their own bracket and play for a B-side title. Nobody drives out after one game, and there are two trophies at the end of the night.</p><span class="format-meta">Variant of Single Elimination</span></div>
+                            </div>
+                        </details>
                     </div>
                 </div>
-            </div>
+            </article>
+
         </div>
     </div>
 </section>
-
-<hr class="divider">
 
 <!-- HOW IT WORKS -->
-<section class="section" id="how-it-works">
+<section class="section" id="how-it-works" aria-labelledby="h-how">
     <div class="section-inner">
-        <div class="section-label">For Your Guests</div>
-        <h2 class="section-title">How Players Join</h2>
+        <p class="section-label">For Your Guests</p>
+        <h2 class="section-title" id="h-how">How Players Join</h2>
         <p class="section-subtitle">Your guests don't need to download anything, create an account, or ask anyone for help. Here's their entire experience:</p>
-
-        <div class="steps">
-            <div class="step fi">
-                <span class="step-num">1</span>
-                <span class="ico">📷</span>
-                <h3>Scan the QR Code</h3>
+        <ol class="steps" role="list">
+            <li class="step">
+                <span class="step-num" aria-hidden="true">1</span>
+                <h3>Scan the QR Code&nbsp;<span aria-hidden="true">📷</span></h3>
                 <p>Every table gets a card with a unique QR code. Scan it with any phone camera — it opens right in the browser.</p>
-            </div>
-            <div class="step fi d1">
-                <span class="step-num">2</span>
-                <span class="ico">✏️</span>
-                <h3>Name Your Team</h3>
+            </li>
+            <li class="step">
+                <span class="step-num" aria-hidden="true">2</span>
+                <h3>Name Your Team&nbsp;<span aria-hidden="true">✏️</span></h3>
                 <p>Pick a team name and you're instantly connected to the game. That's it — you're playing.</p>
-            </div>
-            <div class="step fi d2">
-                <span class="step-num">3</span>
-                <span class="ico">🎮</span>
-                <h3>Answer on Your Phone</h3>
+            </li>
+            <li class="step">
+                <span class="step-num" aria-hidden="true">3</span>
+                <h3>Answer on Your Phone&nbsp;<span aria-hidden="true">🎮</span></h3>
                 <p>Questions appear each round. Type your answers, hit submit, and wait for the results. Answers auto-save if you switch apps.</p>
-            </div>
-            <div class="step fi d3">
-                <span class="step-num">4</span>
-                <span class="ico">🏆</span>
-                <h3>Watch the Scoreboard</h3>
+            </li>
+            <li class="step">
+                <span class="step-num" aria-hidden="true">4</span>
+                <h3>Watch the Scoreboard&nbsp;<span aria-hidden="true">🏆</span></h3>
                 <p>Scores update live after every round. Cheer, groan, trash-talk the table next to you. That's the whole point.</p>
-            </div>
-        </div>
-
-        <p class="section-subtitle" style="margin-top: 3rem; margin-bottom: 1rem;">
-            <strong style="color: var(--pink);">Playing Music Bingo?</strong>
-            Skip the QR code — our host hands out paper cards and dabbers, then spins the playlist. Listen, dab each song you hear, and shout <em>BINGO</em> when you fill a line.
-        </p>
-
-        <p class="section-subtitle" style="margin-bottom: 1rem;">
-            <strong style="color: var(--emerald);">Singing Karaoke?</strong>
-            Scan the QR code to request your song and watch the queue. When your name hits the top of the list, grab the mic — the host calls you up and the lyrics roll on the big screen.
-        </p>
-
-        <p class="section-subtitle" style="margin-bottom: 0;">
-            <strong style="color: var(--gold);">Playing a Tournament?</strong>
-            There's nothing to join — the host runs the bracket and records results as matches finish. Just play your match, then watch the big screen to see who's up next and where you land.
-        </p>
-    </div>
-</section>
-
-<hr class="divider">
-
-<!-- COMPARISON -->
-<section class="section" id="compare">
-    <div class="section-inner">
-        <div class="section-label">Side by Side</div>
-        <h2 class="section-title">Which Game Fits Your Night?</h2>
-        <p class="section-subtitle">Every game runs on the same rock-solid tech. The difference is the vibe — pick the one that matches your crowd, or book a few for the ultimate game night.</p>
-
-        <div class="table-wrap fi">
-            <table class="cmp">
-                <thead>
-                    <tr>
-                        <th></th>
-                        <th>🔗 Linked Up</th>
-                        <th>🎵 Music Bingo</th>
-                        <th>💭 Off the Top</th>
-                        <th>🎯 Survey Says</th>
-                        <th>🧠 Trivia</th>
-                        <th>🎤 Karaoke</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td>Format</td><td>Word-chain puzzle race</td><td>Paper bingo with music</td><td>First-letter survey race</td><td>Survey-based guessing</td><td>Question &amp; answer trivia</td><td>Live singing performances</td></tr>
-                    <tr><td>Answer Style</td><td>Type the hidden words on phones</td><td>Dab the card when you hear it</td><td>Type the masked answers on phones</td><td>Open-ended on phones</td><td>Open-ended or multiple choice</td><td>Pick your song, sing your heart out</td></tr>
-                    <tr><td>QR Code Join</td><td class="chk">✓</td><td>—</td><td class="chk">✓</td><td class="chk">✓</td><td class="chk">✓</td><td class="chk">✓</td></tr>
-                    <tr><td>TV / Big Screen</td><td>Cascading chain reveals</td><td>Custom music visualizer + "Now Playing"</td><td>Seven-slot board fills live</td><td>Dramatic answer reveals</td><td>Live leaderboard display</td><td>Lyrics + live singer queue</td></tr>
-                    <tr><td>Custom Content</td><td>Custom chains for any theme</td><td>Custom playlists for any era or theme</td><td>Custom prompts for any theme</td><td>Custom surveys for any theme</td><td>Custom categories &amp; questions</td><td>Curated songbooks for any era or theme</td></tr>
-                    <tr><td>Best For</td><td>Word lovers; nobody gets eliminated</td><td>Social nights, weddings, mixed crowds</td><td>Quick guessers; nobody's eliminated</td><td>High energy, crowd interaction</td><td>Classic trivia lovers, competition</td><td>Birthdays, parties, anyone ready to perform</td></tr>
-                    <tr><td>Crowd Vibe</td><td>Clever, collaborative, inclusive</td><td>Nostalgic, unplugged, sing-along</td><td>Fast, punchy, inclusive</td><td>Loud, chaotic, hilarious</td><td>Competitive, strategic, focused</td><td>Celebratory, loud, all-in sing-alongs</td></tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div class="cmp-cards fi">
-            <div class="cmp-card">
-                <h3 class="cmp-card-title linkedup-color">🔗 Linked Up</h3>
-                <dl>
-                    <div class="row"><dt>Format</dt><dd>Word-chain puzzle race</dd></div>
-                    <div class="row"><dt>Answer Style</dt><dd>Type the hidden words on phones</dd></div>
-                    <div class="row row--chk"><dt>QR Code Join</dt><dd>✓</dd></div>
-                    <div class="row"><dt>TV / Big Screen</dt><dd>Cascading chain reveals</dd></div>
-                    <div class="row"><dt>Custom Content</dt><dd>Custom chains for any theme</dd></div>
-                    <div class="row"><dt>Best For</dt><dd>Word lovers; nobody gets eliminated</dd></div>
-                    <div class="row"><dt>Crowd Vibe</dt><dd>Clever, collaborative, inclusive</dd></div>
-                </dl>
-            </div>
-            <div class="cmp-card">
-                <h3 class="cmp-card-title musicbingo-color">🎵 Music Bingo</h3>
-                <dl>
-                    <div class="row"><dt>Format</dt><dd>Paper bingo with music</dd></div>
-                    <div class="row"><dt>Answer Style</dt><dd>Dab the card when you hear it</dd></div>
-                    <div class="row"><dt>QR Code Join</dt><dd>&mdash;</dd></div>
-                    <div class="row"><dt>TV / Big Screen</dt><dd>Custom music visualizer + "Now Playing"</dd></div>
-                    <div class="row"><dt>Custom Content</dt><dd>Custom playlists for any era or theme</dd></div>
-                    <div class="row"><dt>Best For</dt><dd>Social nights, weddings, mixed crowds</dd></div>
-                    <div class="row"><dt>Crowd Vibe</dt><dd>Nostalgic, unplugged, sing-along</dd></div>
-                </dl>
-            </div>
-            <div class="cmp-card">
-                <h3 class="cmp-card-title offthetop-color">💭 Off the Top</h3>
-                <dl>
-                    <div class="row"><dt>Format</dt><dd>First-letter survey race</dd></div>
-                    <div class="row"><dt>Answer Style</dt><dd>Type the masked answers on phones</dd></div>
-                    <div class="row row--chk"><dt>QR Code Join</dt><dd>✓</dd></div>
-                    <div class="row"><dt>TV / Big Screen</dt><dd>Seven-slot board fills live</dd></div>
-                    <div class="row"><dt>Custom Content</dt><dd>Custom prompts for any theme</dd></div>
-                    <div class="row"><dt>Best For</dt><dd>Quick guessers; nobody's eliminated</dd></div>
-                    <div class="row"><dt>Crowd Vibe</dt><dd>Fast, punchy, inclusive</dd></div>
-                </dl>
-            </div>
-            <div class="cmp-card">
-                <h3 class="cmp-card-title surveysays-color">🎯 Survey Says</h3>
-                <dl>
-                    <div class="row"><dt>Format</dt><dd>Survey-based guessing</dd></div>
-                    <div class="row"><dt>Answer Style</dt><dd>Open-ended on phones</dd></div>
-                    <div class="row row--chk"><dt>QR Code Join</dt><dd>✓</dd></div>
-                    <div class="row"><dt>TV / Big Screen</dt><dd>Dramatic answer reveals</dd></div>
-                    <div class="row"><dt>Custom Content</dt><dd>Custom surveys for any theme</dd></div>
-                    <div class="row"><dt>Best For</dt><dd>High energy, crowd interaction</dd></div>
-                    <div class="row"><dt>Crowd Vibe</dt><dd>Loud, chaotic, hilarious</dd></div>
-                </dl>
-            </div>
-            <div class="cmp-card">
-                <h3 class="cmp-card-title trivia-color">🧠 Trivia</h3>
-                <dl>
-                    <div class="row"><dt>Format</dt><dd>Question &amp; answer trivia</dd></div>
-                    <div class="row"><dt>Answer Style</dt><dd>Open-ended or multiple choice</dd></div>
-                    <div class="row row--chk"><dt>QR Code Join</dt><dd>✓</dd></div>
-                    <div class="row"><dt>TV / Big Screen</dt><dd>Live leaderboard display</dd></div>
-                    <div class="row"><dt>Custom Content</dt><dd>Custom categories &amp; questions</dd></div>
-                    <div class="row"><dt>Best For</dt><dd>Classic trivia lovers, competition</dd></div>
-                    <div class="row"><dt>Crowd Vibe</dt><dd>Competitive, strategic, focused</dd></div>
-                </dl>
-            </div>
-            <div class="cmp-card">
-                <h3 class="cmp-card-title karaoke-color">🎤 Karaoke</h3>
-                <dl>
-                    <div class="row"><dt>Format</dt><dd>Live singing performances</dd></div>
-                    <div class="row"><dt>Answer Style</dt><dd>Pick your song, sing your heart out</dd></div>
-                    <div class="row row--chk"><dt>QR Code Join</dt><dd>✓</dd></div>
-                    <div class="row"><dt>TV / Big Screen</dt><dd>Lyrics + live singer queue</dd></div>
-                    <div class="row"><dt>Custom Content</dt><dd>Curated songbooks for any era or theme</dd></div>
-                    <div class="row"><dt>Best For</dt><dd>Birthdays, parties, anyone ready to perform</dd></div>
-                    <div class="row"><dt>Crowd Vibe</dt><dd>Celebratory, loud, all-in sing-alongs</dd></div>
-                </dl>
-            </div>
+            </li>
+        </ol>
+        <div class="asides">
+            <p class="g-musicbingo"><strong>Playing Music Bingo?</strong> Skip the QR code — our host hands out paper cards and dabbers, then spins the playlist. Listen, dab each song you hear, and shout <em>BINGO</em> when you fill a line.</p>
+            <p class="g-karaoke"><strong>Singing Karaoke?</strong> Scan the QR code to request your song and watch the queue. When your name hits the top of the list, grab the mic — the host calls you up and the lyrics roll on the big screen.</p>
+            <p class="g-tournaments"><strong>Playing a Tournament?</strong> There's nothing to join — the host runs the bracket and records results as matches finish. Just play your match, then watch the big screen to see who's up next and where you land.</p>
         </div>
     </div>
 </section>
-
-<hr class="divider">
 
 <!-- WHY BOOK -->
-<section class="section" id="why-book">
+<section class="section section--deep" id="why-book" aria-labelledby="h-why">
     <div class="section-inner">
-        <div class="section-label">For Venue Owners</div>
-        <h2 class="section-title">Why Venues Choose Game Night Guild</h2>
+        <p class="section-label">For Venue Owners</p>
+        <h2 class="section-title" id="h-why">Why Venues Choose Game Night Guild</h2>
         <p class="section-subtitle">We don't just show up with a laptop and a quiz. We bring a full-production experience that keeps your guests engaged, spending, and coming back.</p>
-
         <div class="pitch-grid">
-            <div class="pitch fi">
-                <span class="ico">💻</span>
-                <h3>Custom-Built Software</h3>
+            <div class="pitch">
+                <h3><span class="ico" aria-hidden="true">💻</span> Custom-Built Software</h3>
                 <p>Not Kahoot. Not a Google Form. Our games run on proprietary software built in-house — polished, reliable, and designed for live events.</p>
             </div>
-            <div class="pitch fi d1">
-                <span class="ico">🙌</span>
-                <h3>Zero Work for You</h3>
+            <div class="pitch">
+                <h3><span class="ico" aria-hidden="true">🙌</span> Zero Work for You</h3>
                 <p>We handle everything — setup, hosting, AV, scoring, teardown. Your staff can focus on pouring drinks and ringing tabs.</p>
             </div>
-            <div class="pitch fi d2">
-                <span class="ico">📈</span>
-                <h3>Drive Repeat Traffic</h3>
+            <div class="pitch">
+                <h3><span class="ico" aria-hidden="true">📈</span> Drive Repeat Traffic</h3>
                 <p>Weekly game nights give people a reason to come back. Turn your slowest night into the one everyone saves a seat for.</p>
             </div>
-            <div class="pitch fi d3">
-                <span class="ico">🎯</span>
-                <h3>Tailored to Your Crowd</h3>
+            <div class="pitch">
+                <h3><span class="ico" aria-hidden="true">🎯</span> Tailored to Your Crowd</h3>
                 <p>Bar crowd? Corporate team? HOA community? We customize the format, the questions, and the energy level to fit your people.</p>
             </div>
-            <div class="pitch fi d4">
-                <span class="ico">📱</span>
-                <h3>No App Required</h3>
+            <div class="pitch">
+                <h3><span class="ico" aria-hidden="true">📱</span> No App Required</h3>
                 <p>Guests play on their own phones through the browser. No downloads, no accounts, no friction. Scan a QR code and play.</p>
             </div>
-            <div class="pitch fi">
-                <span class="ico">🎙️</span>
-                <h3>We Bring the Host</h3>
+            <div class="pitch">
+                <h3><span class="ico" aria-hidden="true">🎙️</span> We Bring the Host</h3>
                 <p>Every event comes with a dedicated host who runs the show — keeps the energy up, the rounds moving, and the crowd laughing.</p>
             </div>
         </div>
@@ -1328,42 +1102,149 @@
 </section>
 
 <!-- CTA -->
-<section class="cta">
-    <img src="images/gng-logo.png" alt="Game Night Guild" style="height:72px;width:72px;border-radius:10px;margin:0 auto 1.5rem;">
-    <h2>Ready to See It In Action?</h2>
-    <p>Whether it's trivia, a survey showdown, music bingo, or a mix of everything — we'll build the perfect game night for your venue and your crowd.</p>
-    <a href="https://gamenightguild.net/#contact" class="btn-primary">Book Your Event &rarr;</a>
-    <p class="cta-phone">Or call us directly at <a href="tel:+19194542668">(919) 454-2668</a></p>
+<section class="cta" aria-labelledby="h-cta">
+    <div class="cta-inner">
+        <div>
+            <h2 id="h-cta">Ready to See It In Action?</h2>
+            <p>Whether it's trivia, a survey showdown, music bingo, or a mix of everything — we'll build the perfect game night for your venue and your crowd.</p>
+        </div>
+        <div>
+            <a href="https://gamenightguild.net/#contact" class="btn-primary">Book Your Event &rarr;</a>
+            <p class="cta-phone">Or call us directly at <a href="tel:+19194542668">(919) 454-2668</a></p>
+        </div>
+    </div>
 </section>
+
+</main>
 
 <!-- FOOTER -->
 <footer class="footer">
     <div class="footer-inner">
         <div class="footer-brand">
-            <img src="images/gng-logo.png" alt="Game Night Guild">
+            <img src="images/gng-logo.png" width="850" height="833" alt="" loading="lazy">
             <span>Game Night Guild</span>
         </div>
-        <p>&copy; 2026 Game Night Guild &mdash; A Hoeberlein Technologies Experience</p>
-        <p>Built by <a href="https://hoebtech.com">Hoeberlein Technologies LLC</a> &middot; Cary, NC</p>
-        <p>Call us &middot; <a href="tel:+19194542668">(919) 454-2668</a></p>
-        <p class="footer-disclaimer">Our games are original creations inspired by, but not affiliated with or endorsed by, the owners of Family Feud, America Says, or Chain Reaction. All trademarks are the property of their respective owners.</p>
         <ul class="footer-links">
             <li><a href="https://gamenightguild.net">Home</a></li>
             <li><a href="https://gamenightguild.net/#how">How It Works</a></li>
             <li><a href="https://gamenightguild.net/#contact">Book an Event</a></li>
             <li><a href="https://www.facebook.com/GameNightGuild" class="footer-fb" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
-                Follow us on Facebook
+                Follow us on Facebook<span class="vh"> (opens in a new tab)</span>
             </a></li>
         </ul>
+        <div>
+            <p>© 2026 Game Night Guild — A Hoeberlein Technologies Experience</p>
+            <p>Built by <a href="https://hoebtech.com">Hoeberlein Technologies LLC</a> · Cary, NC</p>
+            <p>Call us · <a href="tel:+19194542668">(919) 454-2668</a></p>
+        </div>
+        <p class="footer-disclaimer">Our games are original creations inspired by, but not affiliated with or endorsed by, the owners of Family Feud, America Says, or Chain Reaction. All trademarks are the property of their respective owners.</p>
     </div>
 </footer>
 
+<dialog class="viewer" aria-label="Screenshot">
+    <div class="viewer-bar"><p></p><button type="button" class="viewer-close">Close</button></div>
+    <img alt="">
+</dialog>
+
 <script>
-    const obs = new IntersectionObserver((entries) => {
-        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-    document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+    (function () {
+        var $ = function (s, r) { return (r || document).querySelector(s); };
+        var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+        /* ---- Mobile menu ---- */
+        var toggle = $('.nav-toggle'), links = $('.nav-links'), nav = $('.nav');
+        function setMenu(open, refocus) {
+            links.classList.toggle('active', open);
+            toggle.setAttribute('aria-expanded', String(open));
+            if (!open && refocus) toggle.focus();
+        }
+        function menuOpen() { return links.classList.contains('active'); }
+        toggle.addEventListener('click', function () { setMenu(!menuOpen()); });
+        links.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menuOpen()) setMenu(false, true); });
+        document.addEventListener('click', function (e) { if (menuOpen() && !nav.contains(e.target)) setMenu(false); });
+        nav.addEventListener('focusout', function (e) {
+            if (menuOpen() && e.relatedTarget && !nav.contains(e.relatedTarget)) setMenu(false);
+        });
+        window.matchMedia('(min-width: 1100px)').addEventListener('change', function () { setMenu(false); });
+
+        /* ---- Crowd vibe filter ---- */
+        var chips = $$('.chip'), rows = $$('.board-rows li'), status = $('.vibe-status');
+        chips.forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                var vibe = chip.getAttribute('data-vibe'), n = 0;
+                chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+                rows.forEach(function (li) {
+                    var show = !vibe || (' ' + (li.getAttribute('data-vibes') || '') + ' ').indexOf(' ' + vibe + ' ') > -1;
+                    li.hidden = !show;
+                    if (show) n++;
+                });
+                status.textContent = 'Showing ' + n + ' of ' + rows.length;
+            });
+        });
+
+        /* ---- Comparison ---- */
+        var a = $('#cmp-a'), b = $('#cmp-b'), cells = $$('.cmp [data-g]');
+        function paint() {
+            [a, b].forEach(function (s) { s.className = 'g-' + s.value; });
+            cells.forEach(function (c) {
+                var g = c.getAttribute('data-g');
+                c.classList.toggle('is-a', g === a.value);
+                c.classList.toggle('is-b', g === b.value);
+            });
+        }
+        /* Picking the game already on the other side swaps the two */
+        function pick(sel, value) {
+            var other = sel === a ? b : a, prev = sel.getAttribute('data-prev');
+            if (other.value === value) { other.value = prev; other.setAttribute('data-prev', prev); }
+            sel.value = value; sel.setAttribute('data-prev', value);
+            paint();
+        }
+        [a, b].forEach(function (s) {
+            s.setAttribute('data-prev', s.value);
+            s.addEventListener('change', function () { pick(s, s.value); });
+        });
+        paint();
+        $$('[data-compare]').forEach(function (l) {
+            l.addEventListener('click', function () {
+                var g = l.getAttribute('data-compare');
+                pick(a, g);
+                cells.forEach(function (c) { c.classList.toggle('is-picked', c.getAttribute('data-g') === g); });
+            });
+        });
+        /* The table is only a keyboard stop while it actually scrolls */
+        var wrap = $('.table-wrap');
+        function syncScroll() {
+            if (wrap.scrollWidth > wrap.clientWidth + 1) wrap.setAttribute('tabindex', '0');
+            else wrap.removeAttribute('tabindex');
+        }
+        syncScroll(); window.addEventListener('resize', syncScroll);
+
+        /* ---- Feature lists start folded on small screens ---- */
+        if (window.matchMedia('(max-width: 767px)').matches) {
+            $$('.fold').forEach(function (d) { d.open = false; });
+        }
+
+        /* ---- Screenshot viewer (links open the image directly if this is unsupported) ---- */
+        var viewer = $('.viewer');
+        if (viewer && viewer.showModal) {
+            var vImg = $('img', viewer), vCap = $('p', viewer);
+            $$('.shot').forEach(function (s) {
+                s.addEventListener('click', function (e) {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+                    e.preventDefault();
+                    var i = $('img', s);
+                    vImg.src = s.href; vImg.alt = i.alt; vCap.textContent = i.alt;
+                    vImg.width = i.getAttribute('width'); vImg.height = i.getAttribute('height');
+                    viewer.showModal();
+                });
+            });
+            viewer.addEventListener('click', function (e) {
+                if (e.target === viewer || e.target.closest('.viewer-close')) viewer.close();
+            });
+        }
+    })();
 </script>
 
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c4c9739109984fd1bf4a41439705abcc"}'></script><!-- End Cloudflare Web Analytics -->
