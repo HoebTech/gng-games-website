@@ -508,6 +508,53 @@
             .buzz, #formats-toggle .i-arrow { transition: none; }
             .buzz:hover { transform: none; }
         }
+
+/* Cover displays, unfolded screens and narrow multitasking windows */
+
+        .buzz { max-width: 100%; white-space: normal; text-align: center; overflow-wrap: anywhere; }
+        .menu { max-height: calc(100dvh - var(--header-h)); overscroll-behavior: contain; }
+        h1, h2, h3, .h2 { overflow-wrap: anywhere; hyphens: auto; }
+        @media (max-width: 379px) {
+            .header-cta .mini { padding-inline: 6px; font-size: clamp(11px, 3.7vw, 14px); }
+            .chip { padding-inline: 8px; }
+            .buzz { font-size: 22px; padding-inline: 10px; }
+        }
+        @media (min-width: 640px) and (max-width: 760px) {
+            .cards, .faq, .formats, .t-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .hero-grid { grid-template-columns: 1.4fr 1fr; gap: 20px; padding-block: 40px 110px; }
+            .hero h1 { font-size: 7.5vw; }
+            .h2 { font-size: 9vw; }
+            .chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .card-head { padding-inline: 14px; }
+        }
+        @media (min-width: 761px) and (max-width: 960px) {
+            .wrap { padding-inline: 24px; }
+            .hero-grid { gap: 24px; padding-block: 44px 132px; }
+        }
+        @media (min-width: 1081px) and (max-width: 1199px) {
+            .header-row, .nav ul { gap: 14px; }
+            .header-row { padding-inline: 20px; }
+            .brand span { font-size: 22px; }
+        }
+        @media (horizontal-viewport-segments: 2) and (min-width: 640px) {
+            .hero-grid, .cards, .faq, .formats, .t-steps {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                column-gap: calc(24px + env(viewport-segment-left 1 0, 50vw) - env(viewport-segment-right 0 0, 50vw));
+            }
+        }
+        /* Keep the playable dialog off a physical hinge on spanning devices. */
+        @media (horizontal-viewport-segments: 2) {
+            .demo-body { padding-inline: 16px; }
+            .d-mask { font-size: 17px; letter-spacing: 0; }
+            .d-slot { gap: 8px; padding-left: 10px; }
+            .d-hint { min-width: 78px; font-size: 14px; padding: 0 6px; }
+            .demo { width: env(viewport-segment-width 0 0, 48vw); margin: auto auto auto 0; }
+        }
+        @media (vertical-viewport-segments: 2) {
+            .demo[open] { display: block; overflow-y: auto; }
+            .demo-body { overflow: visible; }
+            .demo { max-height: env(viewport-segment-height 0 0, 48dvh); margin: 0 auto auto; }
+        }
     </style>
 </head>
 <body>
@@ -1153,6 +1200,12 @@
         menu.classList.toggle('open', open);
         menuToggle.setAttribute('aria-expanded', String(open));
     }
+    // Dismiss a stale drawer on fold or rotation, but ignore toolbar height changes.
+    let menuWidth = window.innerWidth;
+    window.addEventListener('resize', () => {
+      if (window.innerWidth !== menuWidth && menu.classList.contains('open')) setMenu(false);
+      menuWidth = window.innerWidth;
+    });
     menuToggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
     menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', e => {
