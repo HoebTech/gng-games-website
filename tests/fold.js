@@ -24,13 +24,16 @@ const HINGE = 20;
         return p;
     }
     // 'book' has a vertical hinge (left and right panes), 'table' a horizontal one (top and bottom)
-    async function posture(p, kind, w, h) {
-        const size = kind === 'book' ? w : h, from = Math.floor((size - HINGE) / 2);
+    // "at" moves the hinge: 0.5 is the middle, less is higher up (or further left)
+    async function posture(p, kind, w, h, at = .5) {
+        const size = kind === 'book' ? w : h, from = Math.floor((size - HINGE) * at);
         await p.cdp.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false,
             displayFeature: { orientation: kind === 'book' ? 'vertical' : 'horizontal', offset: from, maskLength: HINGE } });
         p.hinge = { from, to: from + HINGE };
         const query = `(${kind === 'book' ? 'horizontal' : 'vertical'}-viewport-segments: 2)`;
-        await p.waitForFunction(q => matchMedia(q).matches, query);
+        await p.waitForFunction(([q, w, h]) => matchMedia(q).matches && innerWidth === w && innerHeight === h, [query, w, h]);
+        // Let the page's own resize handling run
+        await p.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
     }
     const close = p => p.context().close();
 
@@ -96,6 +99,31 @@ const HINGE = 20;
             ok(`no sideways overflow with formats open @${w}x${h}`, await overflow(p) <= 0);
             await close(p);
         }
+        // A phone or cover screen on its side, with no hinge
+        for (const [w, h] of [[640, 360], [667, 375], [740, 360], [844, 390], [884, 344], [932, 430]]) {
+            const q = await page(w, h);
+            const head = await box(q, '.site-header');
+            for (const s of ['.hero .buzz.cyan', '.hero .buzz.yellow']) {
+                const r = await box(q, s);
+                ok(`${s} on the first screen @${w}x${h}`, r.top >= head.bottom && r.bottom <= h, r);
+            }
+            ok(`no sideways overflow @${w}x${h}`, await overflow(q) <= 0);
+            await close(q);
+        }
+        // Narrowest cover screen: every game name fits its button, and the artwork fits its card
+        const n = await page(280, 653);
+        const tight = await n.evaluate(() => [...document.querySelectorAll('.card a.pick')].filter(a => {
+            const box = a.getBoundingClientRect(), range = document.createRange();
+            range.selectNodeContents(a);
+            return [...range.getClientRects()].some(r => r.left < box.left + 6 || r.right > box.right - 6);
+        }).map(a => a.textContent.trim()));
+        ok('card button names have room @280', !tight.length, tight);
+        const cut = await n.evaluate(() => [...document.querySelectorAll('.card')].flatMap(card => {
+            const box = card.getBoundingClientRect();
+            return [...card.querySelectorAll('.bingo-card, .board, .phone, .karaoke-art')].filter(e => { const r = e.getBoundingClientRect(); return r.left < box.left - 1 || r.right > box.right + 1; }).map(e => card.id + ' ' + e.className);
+        }));
+        ok('card artwork is not cut off @280', !cut.length, cut);
+        await close(n);
         // Resizing and rotating with the menu open
         const p = await page(390, 844);
         await p.tap('#menu-toggle');
@@ -108,11 +136,14 @@ const HINGE = 20;
     }
 
     /* ============ BOOK POSTURE ============ */
-    if (PART === 'book') await Promise.all([[673, 841], [720, 540], [884, 1104], [884, 344], [1114, 720], [1440, 900]].map(async ([w, h]) => {
+    if (PART === 'book') await Promise.all([[600, 720], [620, 540], [639, 800], [673, 841], [720, 540], [884, 1104], [884, 344], [1114, 720], [1440, 900]].map(async ([w, h]) => {
         const p = await page(w, h), at = `@${w}x${h}`;
         await posture(p, 'book', w, h);
         const t = await headline(p);
-        if (h > 480) ok(`headline is 14% of a pane ${at}`, Math.abs(t.size - p.hinge.from * .14) < .6, t);
+        // Below 673px the narrower column caps it, so "Pick your game." stays on one line
+        const size = w <= 672 ? Math.min(p.hinge.from * .14, (p.hinge.from - 34) * .147) : p.hinge.from * .14;
+        if (h > 480) ok(`headline is 14% of a pane ${at}`, Math.abs(t.size - size) < .6, t);
+        if (w <= 672) ok(`headline on two lines ${at}`, t.lines === 2, t);
         ok(`headline under four lines ${at}`, t.lines <= 3, t);
         ok(`headline leads the section heading ${at}`, h <= 480 || t.size > t.h2, t);
         const book = await box(p, '.hero .buzz.yellow');
@@ -163,7 +194,7 @@ const HINGE = 20;
         const { from, to } = p.hinge;
         const clear = r => r.bottom <= from + .5 || r.top >= to - .5;
         // A very short screen has no room for the whole hero above the hinge: the rest sits wholly below it
-        const short = h <= 480;
+        const short = h < 480;
         for (const s of ['.site-header', '.hero h1 span', '.hero .lead', '.hero .buzz.cyan', '.hero .buzz.yellow']) {
             const r = await box(p, s), top = !short || s === '.site-header' || s === '.hero h1 span';
             ok(`${s} ${top ? 'above' : 'clear of'} the hinge at load ${at}`, top ? r.bottom <= from + .5 : clear(r) && r.bottom <= h, r);
@@ -214,6 +245,77 @@ const HINGE = 20;
         ok(`no page errors ${at}`, !p.errs.length, p.errs);
         await close(p);
     }));
+
+    /* ============ TABLETOP SWEEP: hero on landing across widths, heights and hinge positions ============ */
+    if (PART === 'sweep') {
+        const widths = [280, 320, 344, 360, 390, 412, 430, 480, 500, 539, 540, 560, 600, 640, 660, 673, 700, 720, 760, 761, 800, 884, 900, 1024, 1114, 1280, 1440];
+        const heights = [479, 480, 481, 561, 601, 701, 821];
+        for (let h = 400; h <= 1200; h += 20) heights.push(h);
+        // Returns what is wrong with the hero as it lands, at one size
+        const landing = (p, fallbackFonts) => p.evaluate(([from, to, fallbackFonts]) => {
+            scrollTo(0, 0);
+            const out = [], rect = s => document.querySelector(s).getBoundingClientRect();
+            const across = r => r.top < to - .5 && r.bottom > from + .5;
+            for (const s of ['.hero .buzz.cyan', '.hero .buzz.yellow']) {
+                const e = document.querySelector(s), r = rect(s), hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+                if (across(r)) out.push(s + ' on the hinge');
+                if (r.top < rect('.site-header').bottom || r.bottom > innerHeight || r.left < 0 || r.right > innerWidth) out.push(s + ' off the first screen');
+                if (r.height < 44) out.push(s + ' under 44px');
+                if (!(hit === e || e.contains(hit))) out.push(s + ' covered');
+                if (e.scrollWidth > e.clientWidth + 1) out.push(s + ' label clipped');
+                if (r.top < rect('.hero h1 span').bottom - 1) out.push(s + ' not below the headline');
+            }
+            if (across(rect('.hero .lead'))) out.push('tagline on the hinge');
+            // A wider fallback font can leave no size that keeps a four-line headline above a tiny pane
+            if (!fallbackFonts && across(rect('.hero h1 span'))) out.push('headline on the hinge');
+            // Wider screens with a shallow top pane: buttons come before the tagline, headline at most 56px
+            if (innerWidth >= 540 && innerHeight <= 700) {
+                if (rect('.hero .buzz.yellow').bottom > rect('.hero .lead').top + 1) out.push('tagline before buttons');
+                if (parseFloat(getComputedStyle(document.querySelector('.hero h1')).fontSize) > 56) out.push('headline over 56px');
+            }
+            return out;
+        }, [p.hinge.from, p.hinge.to, fallbackFonts]);
+        async function sweep(label, at, list, tall, fallbackFonts) {
+            const p = await page(600, 800);
+            if (fallbackFonts) { await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort()); await p.reload(); }
+            for (const w of list) {
+                const bad = [];
+                for (const h of tall) {
+                    await posture(p, 'table', w, h, at);
+                    const out = await landing(p, fallbackFonts);
+                    if (out.length) bad.push([h, out]);
+                }
+                ok(`${label} @${w} wide, ${tall.length} heights`, !bad.length, bad.slice(0, 4));
+            }
+            ok(`${label}: no page errors`, !p.errs.length, p.errs);
+            await close(p);
+        }
+        const every = n => widths.filter((w, i) => i % 3 === n);
+        await Promise.all([
+            ...[.5, .45, .4].flatMap(at => [0, 1, 2].map(n => sweep(`hinge at ${at}`, at, every(n), heights, false))),
+            sweep('fallback fonts', .5, [320, 390, 480, 540, 673, 760, 884, 1440], heights, true),
+        ]);
+        // Fresh loads: both buttons work by touch where they land
+        await Promise.all([[344, 560], [480, 640], [540, 480], [600, 600], [660, 660], [673, 480], [720, 640], [884, 660], [884, 700, .4], [1440, 600]].map(async ([w, h, at]) => {
+            const p = await page(w, h, { hasTouch: true }), label = `@${w}x${h}${at ? ' high hinge' : ''}`;
+            await posture(p, 'table', w, h, at);
+            await p.reload();
+            await p.evaluate(() => document.fonts.ready);
+            const fresh = await landing(p, false);
+            ok(`fresh load lands clear ${label}`, !fresh.length, fresh);
+            await p.tap('.hero .buzz.cyan');
+            await p.waitForFunction(() => location.hash === '#games' && scrollY > 0).catch(() => {});
+            ok(`Explore Games goes to the games ${label}`, await p.evaluate(() => location.hash === '#games' && scrollY > 0));
+            await p.goto(U);
+            let sent = null;
+            await p.route('**/*', r => { if (r.request().isNavigationRequest()) sent = r.request().url(); return r.abort(); });
+            const href = await p.getAttribute('.hero .buzz.yellow', 'href'); // a request URL carries no #fragment
+            await p.tap('.hero .buzz.yellow');
+            await p.waitForTimeout(300);
+            ok(`Book an Event goes to contact ${label}`, sent === 'https://gamenightguild.net/' && href === 'https://gamenightguild.net/#contact', [sent, href]);
+            await close(p);
+        }));
+    }
 
     /* ============ ROTATING AND FOLDING MID-GAME ============ */
     if (PART === 'rotate') {

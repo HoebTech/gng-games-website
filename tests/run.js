@@ -8,7 +8,7 @@ const all = [
     ...['linked', 'top', 'survey', 'trivia', 'dialog', 'layout', 'axe', 'privacy'].map(p => 'demos:' + p),
 ];
 // These run after the parts above: all at once is enough load to time out page loads
-const fold = ['hero', 'book', 'tabletop', 'rotate'].map(p => 'fold:' + p);
+const fold = ['hero', 'book', 'tabletop', 'sweep', 'rotate'].map(p => 'fold:' + p);
 const parts = process.argv.length > 2 ? process.argv.slice(2) : all;
 
 const server = http.createServer((req, res) => {

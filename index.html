@@ -549,9 +549,25 @@
         @media (max-width: 479px) {
             .hero .buzz { font-size: 28px; }
         }
+        /* Narrowest covers: give the long "Book" labels room to wrap, and fit the artwork inside its card */
+        @media (max-width: 319px) {
+            .pick { gap: 8px; padding: 6px 12px; font-size: 21px; line-height: 1.05; text-align: center; }
+            .card-art .art { zoom: .78; }
+        }
+        /* A phone or cover screen on its side: both hero buttons on the first screen */
+        @media (orientation: landscape) and (max-height: 480px) and (min-width: 640px) and (max-width: 1080px) {
+            .hero { background-position: center -36px; }
+            .hero-grid { align-items: start; padding-block: 12px 110px; }
+            .hero-copy { gap: 10px; }
+            .hero h1 { font-size: min(7vw, 52px); }
+            .hero .lead { font-size: 16px; line-height: 1.45; }
+            .hero .ctas { flex-direction: row; gap: 12px; }
+            .hero .buzz { flex: 1; min-width: 0; min-height: 54px; padding-inline: 10px; font-size: 22px; }
+            .sign { max-width: 200px; }
+        }
         /* Book posture: a vertical hinge splits the page into two panes. Every column, title and
            control is laid out on one side or the other. */
-        @media (horizontal-viewport-segments: 2) and (min-width: 640px) {
+        @media (horizontal-viewport-segments: 2) and (min-width: 600px) {
             :root {
                 --hinge-l: env(viewport-segment-right 0 0, calc(50vw - 10px));
                 --hinge-r: env(viewport-segment-left 1 0, calc(50vw + 10px));
@@ -610,11 +626,20 @@
             .disclaimer { grid-column: auto; }
             .legal { text-align: left; }
         }
-        @media (horizontal-viewport-segments: 2) and (min-width: 640px) and (max-width: 719px) {
+        @media (horizontal-viewport-segments: 2) and (min-width: 600px) and (max-width: 719px) {
             .header-cta .mini { padding-inline: 10px; font-size: 14px; }
         }
+        /* Smallest book screens: each pane is under 300px, so drop the duplicate header link and scale the artwork */
+        @media (horizontal-viewport-segments: 2) and (min-width: 600px) and (max-width: 672px) {
+            .header-cta .outline { display: none; }
+            /* Keep "Pick your game." on one line in the narrower column */
+            .hero h1 { font-size: min(var(--pane) * .14, var(--col) * .147); }
+            .h2 { font-size: calc(var(--col) * .134); }
+            .card-art .art { zoom: .84; }
+            .pick { gap: 8px; padding: 6px 10px; line-height: 1.05; text-align: center; }
+        }
         /* A short book screen: keep the hero's booking button above the fold */
-        @media (horizontal-viewport-segments: 2) and (min-width: 640px) and (max-height: 480px) {
+        @media (horizontal-viewport-segments: 2) and (min-width: 600px) and (max-height: 480px) {
             .hero-grid { align-items: start; padding-block: 12px 110px; }
             .hero-copy { gap: 10px; }
             .lead { font-size: 16px; line-height: 1.45; }
@@ -652,20 +677,42 @@
             .hero .ctas { flex-direction: row; flex-wrap: wrap; }
             .hero .buzz { flex: 1 1 200px; width: auto; max-width: 340px; }
         }
-        /* A short, narrow tabletop screen has little room above the hinge: buttons go side by side, smaller */
-        @media (vertical-viewport-segments: 2) and (max-width: 539px) and (max-height: 700px) {
+        /* Where the usual sizes would push the hero buttons onto the hinge, everything above it is sized from
+           the room left under the header: two headline lines, then what has to fit beneath them (--below). */
+        /* Narrow: compact type and buttons side by side */
+        @media (vertical-viewport-segments: 2) and (max-width: 539px) and (max-height: 820px) {
+            :root { --room: calc(var(--pane-top) - var(--header-h) - 12px); --below: 104px; }
             .hero-copy { gap: 8px; }
+            .hero h1 { font-size: clamp(28px, min(13vw, var(--pane-top) * .18, (var(--room) - var(--below)) / 1.9), 108px); }
             .hero .lead { font-size: 14px; line-height: 1.4; }
             .hero .ctas { flex-direction: row; gap: 8px; }
             .hero .buzz { flex: 1 1 0; min-width: 0; gap: 6px; min-height: 48px; padding-inline: 4px; font-size: 18px; overflow-wrap: normal; }
             .hero .buzz svg { display: none; }
         }
-        /* A very short tabletop screen: slim header, headline above the hinge, the rest of the hero below it */
-        @media (vertical-viewport-segments: 2) and (max-height: 480px) {
+        /* Wider: buttons straight under the headline, then the tagline, with the headline at most 56px */
+        @media (vertical-viewport-segments: 2) and (min-width: 540px) and (max-height: 700px) {
+            :root { --room: calc(var(--pane-top) - var(--header-h) - 12px); --below: 64px; }
+            .hero-copy { gap: 8px; }
+            .hero h1 { font-size: clamp(28px, min(var(--pane-top) * .18, (var(--room) - var(--below)) / 1.9), 56px); }
+            .hero .lead { order: 1; font-size: 16px; line-height: 1.4; }
+            .hero .buzz { min-height: 48px; font-size: 20px; }
+        }
+        /* Shorter still: only the headline and buttons fit, so the tagline moves below the hinge */
+        @media (vertical-viewport-segments: 2) and (max-width: 539px) and (max-height: 560px),
+               (vertical-viewport-segments: 2) and (min-width: 540px) and (max-height: 600px) {
+            :root { --below: 64px; }
+            .hero-copy { min-height: calc(env(viewport-segment-top 0 1, 50dvh) - var(--header-h) - 12px + 44px); }
+            .hero .lead { order: 1; margin-top: auto; }
+        }
+        /* Short tabletop screens: a slim header leaves the hero more room */
+        @media (vertical-viewport-segments: 2) and (max-height: 560px) {
             :root { --header-h: 75px; }
-            html { scroll-padding-top: var(--header-h); }
             .header-row { height: 72px; }
             .brand img { width: 56px; }
+        }
+        /* A very short one: headline above the hinge, the rest of the hero below it */
+        @media (vertical-viewport-segments: 2) and (max-height: 479px) {
+            html { scroll-padding-top: var(--header-h); }
             .hero-grid { padding-top: 4px; }
             .hero-copy { min-height: 0; }
             .hero h1 { font-size: 30px; min-height: calc(env(viewport-segment-top 0 1, 50dvh) - var(--header-h) - 4px); }
@@ -1354,6 +1401,37 @@
             if (bottom > paneBottom && top < hingeEnd) window.scrollBy({ top: top - hingeEnd - 8, behavior: 'instant' });
         });
     });
+
+    // Tabletop: the stylesheet sizes the hero for the brand fonts. A wider fallback font or enlarged text
+    // can still leave part of it on the hinge, so measure, and only then shrink the headline or move down.
+    const heroTitle = document.querySelector('.hero h1');
+    const heroLead = document.querySelector('.hero .lead');
+    const heroActions = document.querySelector('.hero .ctas');
+    function fitHero() {
+        for (const part of [heroTitle, heroLead, heroActions]) part.style.cssText = '';
+        if (!tabletop.matches) return;
+        const root = getComputedStyle(document.documentElement);
+        const paneBottom = window.innerHeight - parseFloat(root.scrollPaddingBottom);
+        const hingeEnd = parseFloat(root.getPropertyValue('--hinge-end'));
+        // Positions as they are on landing, however far the page has been scrolled since
+        const landing = part => { const { top, bottom } = part.getBoundingClientRect(); return { top: top + window.scrollY, bottom: bottom + window.scrollY }; };
+        const across = part => landing(part).top < hingeEnd && landing(part).bottom > paneBottom;
+        const parts = [heroTitle.lastElementChild, heroLead, ...heroActions.children];
+        for (let size = parseFloat(getComputedStyle(heroTitle).fontSize); size > 28 && parts.some(across);) {
+            size -= 2;
+            heroTitle.style.fontSize = `${size}px`;
+        }
+        // Still no room: start whatever is on the hinge below it, in the order it appears
+        for (const block of [heroLead, heroActions].sort((a, b) => landing(a).top - landing(b).top)) {
+            const pieces = block === heroActions ? [...block.children] : [block];
+            if (pieces.some(across)) block.style.marginTop = `${hingeEnd - landing(block).top + parseFloat(getComputedStyle(block).marginTop)}px`;
+        }
+    }
+    window.addEventListener('resize', fitHero);
+    tabletop.addEventListener?.('change', fitHero);
+    document.fonts?.addEventListener('loadingdone', fitHero);
+    document.fonts?.ready.then(fitHero);
+    fitHero();
 
     // Tournament formats. The panel is plain visible content without JavaScript.
     const formats = document.getElementById('tournament-formats');
