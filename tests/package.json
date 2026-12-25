@@ -1,0 +1,12 @@
+{
+  "name": "gng-games-website-tests",
+  "private": true,
+  "description": "Browser checks for the static site. Not needed to serve it.",
+  "scripts": { "test": "node run.js" },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "html-validate": "11.30.0",
+    "playwright": "1.63.0",
+    "posthog-js": "1.467.13"
+  }
+}
