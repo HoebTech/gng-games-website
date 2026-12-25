@@ -293,6 +293,142 @@
         .legal a:hover { color: var(--yellow); }
         .disclaimer { grid-column: 1 / -1; font-size: 12px; line-height: 1.6; }
 
+        /* ============ PLAYABLE DEMOS ============ */
+        [hidden] { display: none !important; }
+        .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+        .card-actions { display: flex; flex-direction: column; gap: 12px; margin-top: auto; }
+        .card-actions .pick { margin-top: 0; }
+        .play { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border: 3px solid var(--tint); border-radius: 12px; background: var(--navy); color: var(--cream); font-family: var(--display); font-weight: 900; font-size: 24px; line-height: 1; text-transform: uppercase; cursor: pointer; }
+        .play:hover { background: var(--deep); }
+        .i-play { width: 18px; height: 18px; flex: none; color: var(--tint); }
+
+        html:has(.demo[open]) { overflow: hidden; }
+        .demo { width: min(680px, calc(100vw - 32px)); max-width: none; max-height: min(860px, calc(100dvh - 32px)); margin: auto; padding: 0; overflow: hidden; border: 3px solid var(--c); border-radius: 22px; background: var(--panel); color: var(--text); }
+        .demo[open] { display: flex; flex-direction: column; }
+        .demo::backdrop { background: rgba(0, 6, 20, .82); }
+        .demo-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 14px 12px 22px; border-bottom: 8px dotted var(--cream); background: var(--c); color: var(--on); }
+        .demo-head h2 { font-size: 40px; line-height: .95; }
+        .demo-tag { margin-bottom: 4px; font-size: 14px; font-weight: 800; }
+        .demo-close { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 0; border-radius: 12px; background: var(--navy); color: var(--cream); cursor: pointer; }
+        .demo-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 8px 22px; background: var(--navy); font-size: 15px; font-weight: 600; line-height: 1.35; }
+        #demo-score { flex: none; color: var(--yellow); font-weight: 800; }
+        .demo-body { flex: 1; min-height: 0; padding: 20px 22px 24px; overflow-y: auto; overscroll-behavior: contain; font-size: 16px; line-height: 1.5; }
+        #demo-title:focus, .d-end h3:focus, .demo legend:focus { outline: none; }
+        #demo-stage { display: flex; flex-direction: column; gap: 18px; }
+        .demo-note { margin-top: 22px; padding-top: 14px; border-top: 2px dashed rgba(255, 246, 227, .25); font-size: 14px; color: #D6DCF2; }
+        .d-how h3 { color: var(--yellow); font-size: 24px; line-height: 1.1; }
+        .d-how p { margin-top: 4px; }
+        .d-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+        .d-actions .mini, .demo button.pick { cursor: pointer; }
+        .demo .pick { margin-top: 0; padding: 0 24px; border: 0; }
+        .demo [aria-disabled="true"] { opacity: .6; cursor: default; }
+        .demo input::placeholder { color: #55607F; opacity: 1; font-family: var(--body); font-weight: 600; font-size: 16px; letter-spacing: 0; text-transform: none; }
+        .demo label { font-weight: 800; color: var(--cream); }
+        .d-prompt { font-family: var(--display); font-weight: 900; font-size: 30px; line-height: 1.05; color: var(--cream); text-transform: uppercase; text-wrap: balance; }
+        .d-field { display: block; width: 100%; min-height: 52px; margin-top: 6px; padding: 8px 14px; border: 3px solid var(--tint); border-radius: 12px; background: var(--cream); color: var(--navy); font: 600 18px/1.2 var(--body); }
+        .d-error { display: block; color: #FFB3B9; font-size: 15px; font-weight: 600; }
+        .d-error:not(:empty) { margin-top: 6px; }
+        .demo [aria-invalid="true"] { border-color: #FF6B78; }
+
+        .d-end { display: flex; flex-direction: column; gap: 12px; padding: 20px; border-radius: 16px; background: var(--navy); box-shadow: inset 0 0 0 3px var(--yellow); }
+        .d-end h3 { color: var(--yellow); font-size: 36px; line-height: 1; }
+        .d-result { color: var(--cream); font-size: 19px; font-weight: 800; }
+        .d-end .d-actions { margin-top: 6px; }
+
+        /* Linked Up */
+        .d-chain { display: flex; flex-direction: column; gap: 10px; }
+        .d-link { position: relative; display: flex; align-items: center; }
+        .d-link + .d-link::before { content: ''; position: absolute; left: 50%; top: -10px; width: 6px; height: 10px; margin-left: -3px; background: #6E97FF; }
+        .d-n { position: absolute; left: 14px; z-index: 1; color: var(--navy); font-size: 14px; font-weight: 800; }
+        .d-word { display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; padding: 0 36px; border: 3px solid #6E97FF; border-radius: 12px; background: var(--cream); color: var(--navy); font-family: var(--display); font-weight: 900; font-size: 26px; letter-spacing: .06em; text-align: center; text-transform: uppercase; }
+        .d-link.end .d-word { border-color: var(--yellow); background: var(--yellow); }
+        .d-link.locked .d-word { border-color: #5FE0A0; background: #C9F7DD; }
+        .d-link.revealed .d-word { border-style: dashed; background: #DCE2F7; }
+        .d-link.locked::after { content: '✓'; position: absolute; right: 16px; color: #0B6B3A; font-size: 20px; font-weight: 800; }
+        .d-pairs { font-size: 17px; }
+
+        /* Off the Top */
+        .d-slots { display: flex; flex-direction: column; gap: 8px; }
+        .d-slot { position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 4px 4px 4px 16px; border-radius: 12px; background: #2A1403; }
+        .d-mask { flex: 1; min-width: 0; color: var(--cream); font-family: var(--display); font-weight: 900; font-size: 23px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+        .d-worth { color: #FFC98F; font-weight: 800; }
+        .d-hint { min-width: 92px; min-height: 44px; padding: 0 10px; border: 2px solid #FF9128; border-radius: 9px; background: none; color: #FFC98F; font-size: 15px; font-weight: 800; cursor: pointer; }
+        .d-slot.locked { padding-right: 16px; background: var(--cream); }
+        .d-slot.locked :is(.d-mask, .d-worth) { color: var(--navy); }
+        .d-slot.revealed { padding-right: 16px; box-shadow: inset 0 0 0 2px #FF9128; }
+
+        /* Survey Says */
+        .d-survey { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 20px; }
+        .d-guesses { display: flex; flex-direction: column; gap: 14px; }
+        .d-board { display: flex; flex-direction: column; gap: 8px; }
+        .d-rank { position: relative; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 6px 14px 6px 10px; border: 2px solid #C79BFF; border-radius: 12px; background: #5A1FA3; color: var(--cream); }
+        .d-rank b { flex: none; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: var(--yellow); color: var(--navy); font-size: 15px; font-weight: 800; }
+        .d-answer { flex: 1; min-width: 0; font-family: var(--display); font-weight: 900; font-size: 23px; line-height: 1.1; text-transform: uppercase; overflow-wrap: anywhere; }
+        .d-answer small { display: block; font: 600 14px/1.35 var(--body); text-transform: none; }
+        .d-rank.hit { border-color: var(--yellow); background: var(--cream); color: var(--navy); }
+        .d-points { font-size: 20px; font-weight: 800; }
+        .d-sim { padding: 10px 14px; border-left: 5px solid var(--tint); background: var(--navy); font-size: 15px; font-weight: 600; }
+        .d-end p { overflow-wrap: anywhere; }
+
+        /* Trivia */
+        .d-round form, .d-round fieldset { display: flex; flex-direction: column; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+        .d-round legend { margin-bottom: 14px; padding: 0; font-family: var(--display); font-weight: 900; font-size: 32px; line-height: 1.05; color: var(--cream); text-transform: uppercase; }
+        .d-step { display: block; margin-bottom: 8px; font: 800 15px/1.3 var(--body); color: var(--tint); text-transform: none; }
+        .d-choice { position: relative; display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 6px 14px; border: 3px solid #2B6F8C; border-radius: 12px; background: var(--navy); font-size: 18px; cursor: pointer; }
+        .d-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+        .d-choice b { flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--deep); font-size: 16px; }
+        .d-choice span { flex: 1; }
+        .d-choice em { font-size: 14px; font-style: normal; }
+        .d-choice:hover { border-color: var(--tint); }
+        .d-choice:has(:checked) { border-color: var(--yellow); }
+        .d-choice:has(:checked) b { background: var(--yellow); color: var(--navy); }
+        .d-choice:has(:focus-visible) { outline: 3px solid var(--yellow); outline-offset: 3px; }
+        .d-choice.good { border-color: #5FE0A0; background: #0C4A35; }
+        .d-choice.bad { border-color: #FF6B78; background: #53101F; }
+        .d-choice:has(:disabled), .d-choice :disabled { cursor: default; }
+        .d-feedback { padding: 12px 16px; border-left: 5px solid #FF6B78; background: var(--navy); font-weight: 600; color: var(--cream); }
+        .d-feedback.good { border-color: #5FE0A0; }
+        .d-recap { display: flex; flex-direction: column; gap: 10px; }
+        .d-recap li { padding-left: 14px; border-left: 5px solid #FF6B78; }
+        .d-recap li.good { border-color: #5FE0A0; }
+        .d-recap :is(span, strong) { display: block; }
+        .d-recap strong { color: var(--cream); }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .demo[open] { animation: d-in .22s ease-out; }
+            .d-link.locked .d-word, .d-slot.locked, .d-end { animation: d-pop .28s ease-out; }
+            .d-rank.shown { animation: d-flip .35s ease-out backwards; }
+            .d-rank:nth-child(2) { animation-delay: .08s; }
+            .d-rank:nth-child(3) { animation-delay: .16s; }
+            .d-rank:nth-child(4) { animation-delay: .24s; }
+            .d-rank:nth-child(5) { animation-delay: .32s; }
+            .d-rank:nth-child(6) { animation-delay: .4s; }
+        }
+        @keyframes d-in { from { opacity: 0; transform: translateY(16px); } }
+        @keyframes d-pop { 40% { transform: scale(1.03); } }
+        @keyframes d-flip { from { opacity: 0; transform: rotateX(80deg); } }
+        @media (max-width: 760px) {
+            .demo { width: 100%; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0; }
+            .demo-head { padding: 8px 12px 8px 18px; }
+            .demo-head h2 { font-size: 32px; }
+            .demo-tag { margin-bottom: 2px; }
+            .demo-bar { padding: 8px 18px; }
+            .demo-body { padding: 18px 18px 28px; }
+            .d-prompt, .d-round legend { font-size: 27px; }
+            .d-mask { font-size: 20px; letter-spacing: 0; }
+        }
+        @media (max-width: 379px) {
+            .d-actions .mini { flex: 1 1 100%; }
+            .d-mask { font-size: 17px; }
+            .d-slot { gap: 8px; padding-left: 10px; }
+            .d-hint { min-width: 78px; font-size: 14px; padding: 0 6px; }
+        }
+        /* Short screens such as a phone on its side: let the whole demo scroll */
+        @media (max-height: 480px) {
+            .demo[open] { display: block; overflow-y: auto; }
+            .demo-body { overflow: visible; }
+        }
+
         /* ============ RESPONSIVE ============ */
         @media (max-width: 1080px) {
             .nav { display: none; }
@@ -379,6 +515,7 @@
 <svg width="0" height="0" class="sprite" aria-hidden="true">
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z" fill="currentColor"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.5l3.1 7 7.6.7-5.7 5 1.7 7.5-6.7-4-6.7 4 1.7-7.5-5.7-5 7.6-.7z" fill="currentColor"/></symbol>
 </svg>
 
@@ -505,7 +642,10 @@
                         <dt>Players</dt><dd>Solve as a team, answer on one phone</dd>
                         <dt>Setup</dt><dd>TV for the reveal</dd>
                     </dl>
-                    <a href="https://gamenightguild.net/#contact" class="pick">Book Linked Up <svg class="i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    <div class="card-actions">
+                        <button type="button" class="play" data-demo="linked" aria-haspopup="dialog" aria-label="Play demo: Linked Up" hidden><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg> Play demo</button>
+                        <a href="https://gamenightguild.net/#contact" class="pick">Book Linked Up <svg class="i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    </div>
                 </div>
             </li>
             <!-- MUSIC BINGO -->
@@ -584,7 +724,10 @@
                         <dt>Players</dt><dd>Type on one team phone</dd>
                         <dt>Setup</dt><dd>Shared board on a TV</dd>
                     </dl>
-                    <a href="https://gamenightguild.net/#contact" class="pick">Book Off the Top <svg class="i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    <div class="card-actions">
+                        <button type="button" class="play" data-demo="off-the-top" aria-haspopup="dialog" aria-label="Play demo: Off the Top" hidden><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg> Play demo</button>
+                        <a href="https://gamenightguild.net/#contact" class="pick">Book Off the Top <svg class="i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    </div>
                 </div>
             </li>
             <!-- SURVEY SAYS -->
@@ -615,7 +758,10 @@
                         <dt>Players</dt><dd>Submit on one team phone. Paper answer sheets and pens at paper-only Survey Says events.</dd>
                         <dt>Setup</dt><dd>Ranked board on screen, led by the host</dd>
                     </dl>
-                    <a href="https://gamenightguild.net/#contact" class="pick">Book Survey Says <svg class="i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    <div class="card-actions">
+                        <button type="button" class="play" data-demo="survey" aria-haspopup="dialog" aria-label="Play demo: Survey Says" hidden><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg> Play demo</button>
+                        <a href="https://gamenightguild.net/#contact" class="pick">Book Survey Says <svg class="i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    </div>
                 </div>
             </li>
             <!-- TRIVIA -->
@@ -645,7 +791,10 @@
                         <dt>Players</dt><dd>One answer per team, submitted on one phone</dd>
                         <dt>Setup</dt><dd>Questions read aloud, standings on screen</dd>
                     </dl>
-                    <a href="https://gamenightguild.net/#contact" class="pick">Book Trivia <svg class="i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    <div class="card-actions">
+                        <button type="button" class="play" data-demo="trivia" aria-haspopup="dialog" aria-label="Play demo: Trivia" hidden><svg class="i-play" aria-hidden="true"><use href="#i-play"/></svg> Play demo</button>
+                        <a href="https://gamenightguild.net/#contact" class="pick">Book Trivia <svg class="i-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                    </div>
                 </div>
             </li>
             <!-- KARAOKE -->
@@ -974,6 +1123,28 @@
     </div>
 </footer>
 
+<!-- PLAYABLE DEMOS: filled in by demos.js. ph-no-capture keeps typed answers out of PostHog, so leave it on. -->
+<dialog id="demo" class="demo ph-no-capture" aria-labelledby="demo-title">
+    <div class="demo-head">
+        <div>
+            <p class="demo-tag">Playable demo</p>
+            <h2 id="demo-title" tabindex="-1">Demo</h2>
+        </div>
+        <button type="button" class="demo-close" id="demo-close" aria-label="Close demo">
+            <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
+        </button>
+    </div>
+    <div class="demo-bar">
+        <p id="demo-status" role="status"></p>
+        <p id="demo-score">Demo score 0</p>
+    </div>
+    <div class="demo-body" id="demo-body">
+        <div id="demo-stage"></div>
+        <p class="demo-note">Simplified demo with sample content and demo scoring, not a live game. It runs only in this browser. Nothing you type is saved or sent.</p>
+    </div>
+</dialog>
+
+<script src="demos.js" defer></script>
 <script>
     // Mobile menu
     const menu = document.getElementById('mobile-menu');
