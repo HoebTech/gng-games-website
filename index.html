@@ -522,8 +522,8 @@
         @media (min-width: 640px) and (max-width: 760px) {
             .cards, .faq, .formats, .t-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .hero-grid { grid-template-columns: 1.4fr 1fr; gap: 20px; padding-block: 40px 110px; }
-            .hero h1 { font-size: 7.5vw; }
-            .h2 { font-size: 9vw; }
+            .hero h1 { font-size: 8vw; }
+            .h2 { font-size: clamp(40px, 6.5vw, 52px); }
             .chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
             .card-head { padding-inline: 14px; }
         }
@@ -536,11 +536,92 @@
             .header-row { padding-inline: 20px; }
             .brand span { font-size: 22px; }
         }
+        /* Roomier booking button in the header, and full-size hero buttons on cover screens */
+        @media (max-width: 1080px) {
+            .header-cta .solid { min-height: 48px; }
+        }
+        @media (max-width: 379px) {
+            .header-cta .solid { padding-inline: clamp(6px, 4vw - 5px, 10px); font-size: clamp(13px, 4.6vw, 16px); }
+        }
+        @media (min-width: 430px) and (max-width: 1080px) {
+            .header-cta .solid { padding-inline: 20px; font-size: 16px; }
+        }
+        @media (max-width: 479px) {
+            .hero .buzz { font-size: 28px; }
+        }
+        /* Book posture: a vertical hinge splits the page into two panes. Every column, title and
+           control is laid out on one side or the other. */
         @media (horizontal-viewport-segments: 2) and (min-width: 640px) {
-            .hero-grid, .cards, .faq, .formats, .t-steps {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                column-gap: calc(24px + env(viewport-segment-left 1 0, 50vw) - env(viewport-segment-right 0 0, 50vw));
+            :root {
+                --hinge-l: env(viewport-segment-right 0 0, calc(50vw - 10px));
+                --hinge-r: env(viewport-segment-left 1 0, calc(50vw + 10px));
+                --pane: env(viewport-segment-width 0 0, calc(50vw - 10px));
+                --edge: 20px;
+                --gut: 14px;
+                /* Text column in the left pane, and the space that carries the right column over the hinge */
+                --col: calc(var(--hinge-l) - var(--edge) - var(--gut));
+                --seam: calc(var(--hinge-r) - var(--hinge-l) + 2 * var(--gut));
+                --panel-pad: 16px;
             }
+            .wrap { max-width: none; padding-inline: var(--edge); }
+
+            /* The full link row cannot fit beside the hinge, so use the drawer, in the right pane */
+            .nav { display: none; }
+            .burger { display: flex; }
+            .menu.open, html:not(.js) .menu { display: block; }
+            .menu { max-height: calc(100dvh - var(--header-h)); margin-left: var(--hinge-r); padding: 4px var(--edge) 14px var(--gut); overflow-y: auto; }
+            .header-row { gap: 8px; padding-inline: var(--edge); }
+            .header-cta { margin-left: auto; gap: 8px; }
+
+            .hero-grid, .split, .tournaments .split, .cards, .faq, .formats, .t-steps, .chips, .cmp-cards, .steps, .footer-grid {
+                display: grid;
+                grid-template-columns: var(--col) minmax(0, 1fr);
+                column-gap: var(--seam);
+            }
+            /* Less space above the headline, so lift the lighting rig out from behind it */
+            .hero { background-position: center -36px; }
+            .hero-grid { row-gap: 20px; padding-block: 24px 130px; }
+            .hero-copy { gap: 18px; }
+            .hero h1 { font-size: calc(var(--pane) * .14); }
+            .hero .ctas { gap: 14px; }
+            .sign { max-width: 300px; }
+            .h2 { font-size: clamp(40px, var(--pane) * .12, 84px); }
+            .huge { font-size: clamp(56px, var(--pane) * .2, 128px); }
+
+            /* Centred headings and notes sit in the left pane */
+            .head, .example .art-label { width: var(--col); align-self: flex-start; }
+            .finale .wrap { width: var(--hinge-l); margin: 0; padding-right: var(--gut); }
+
+            .cmp { display: none; }
+            .steps { row-gap: 18px; }
+            .chain { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+            .chain .word { height: 60px; font-size: 25px; }
+
+            .tournaments .buzz { padding: 12px 16px; font-size: 25px; }
+            .bracket { gap: 4px; grid-template-columns: 1.2fr 12px 1.2fr 12px 1.3fr; }
+            .b-col span, .b-win span { font-size: 16px; }
+            .t-panel { padding-inline: var(--panel-pad); }
+            .t-panel :is(.t-steps, .formats) { grid-template-columns: calc(var(--col) - var(--panel-pad)) minmax(0, 1fr); }
+            .formats li:last-child { grid-column: auto; }
+            .t-panel > :is(h3, .t-lead), .t-ask { max-width: calc(var(--col) - var(--panel-pad)); }
+            .t-ask { flex-direction: column; align-items: stretch; }
+            .t-ask .ctas { flex-direction: column; align-items: stretch; align-self: stretch; }
+
+            .disclaimer { grid-column: auto; }
+            .legal { text-align: left; }
+        }
+        @media (horizontal-viewport-segments: 2) and (min-width: 640px) and (max-width: 719px) {
+            .header-cta .mini { padding-inline: 10px; font-size: 14px; }
+        }
+        /* A short book screen: keep the hero's booking button above the fold */
+        @media (horizontal-viewport-segments: 2) and (min-width: 640px) and (max-height: 480px) {
+            .hero-grid { align-items: start; padding-block: 12px 110px; }
+            .hero-copy { gap: 10px; }
+            .lead { font-size: 16px; line-height: 1.45; }
+            .sign { max-width: 200px; }
+            .hero h1 { font-size: min(var(--pane) * .14, 12dvh); }
+            .hero .ctas { flex-direction: row; gap: 12px; }
+            .hero .buzz { flex: 1; min-width: 0; min-height: 54px; padding-inline: 10px; font-size: 22px; }
         }
         /* Keep the playable dialog off a physical hinge on spanning devices. */
         @media (horizontal-viewport-segments: 2) {
@@ -550,10 +631,54 @@
             .d-hint { min-width: 78px; font-size: 14px; padding: 0 6px; }
             .demo { width: env(viewport-segment-width 0 0, 48vw); margin: auto auto auto 0; }
         }
+        /* Tabletop posture: a horizontal hinge. Overlays stay in the top pane, and the hero's title and
+           buttons are sized to fit there, with the artwork starting below the hinge. */
         @media (vertical-viewport-segments: 2) {
-            .demo[open] { display: block; overflow-y: auto; }
+            :root { --pane-top: env(viewport-segment-height 0 0, 50dvh); }
+            /* Focus and scrollIntoView aim for the top pane instead of the middle of the screen */
+            html { scroll-padding-bottom: calc(100dvh - var(--pane-top)); --hinge-end: env(viewport-segment-top 0 1, 50dvh); }
+            .menu { max-height: calc(var(--pane-top) - var(--header-h)); overflow-y: auto; }
+
+            .hero { background-position: center -48px; }
+            .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 12px; }
+            .hero-copy { gap: 12px; min-height: calc(env(viewport-segment-top 0 1, 50dvh) - var(--header-h) - 12px); }
+            .hero h1 { font-size: clamp(32px, min(13vw, var(--pane-top) * .18), 108px); }
+            .hero .ctas { align-self: stretch; gap: 10px; }
+            .hero .buzz { min-height: 54px; }
+
+            .demo { max-height: var(--pane-top); margin: 0 auto auto; }
+        }
+        @media (vertical-viewport-segments: 2) and (min-width: 540px) {
+            .hero .ctas { flex-direction: row; flex-wrap: wrap; }
+            .hero .buzz { flex: 1 1 200px; width: auto; max-width: 340px; }
+        }
+        /* A short, narrow tabletop screen has little room above the hinge: buttons go side by side, smaller */
+        @media (vertical-viewport-segments: 2) and (max-width: 539px) and (max-height: 700px) {
+            .hero-copy { gap: 8px; }
+            .hero .lead { font-size: 14px; line-height: 1.4; }
+            .hero .ctas { flex-direction: row; gap: 8px; }
+            .hero .buzz { flex: 1 1 0; min-width: 0; gap: 6px; min-height: 48px; padding-inline: 4px; font-size: 18px; overflow-wrap: normal; }
+            .hero .buzz svg { display: none; }
+        }
+        /* A very short tabletop screen: slim header, headline above the hinge, the rest of the hero below it */
+        @media (vertical-viewport-segments: 2) and (max-height: 480px) {
+            :root { --header-h: 75px; }
+            html { scroll-padding-top: var(--header-h); }
+            .header-row { height: 72px; }
+            .brand img { width: 56px; }
+            .hero-grid { padding-top: 4px; }
+            .hero-copy { min-height: 0; }
+            .hero h1 { font-size: 30px; min-height: calc(env(viewport-segment-top 0 1, 50dvh) - var(--header-h) - 4px); }
+            .t-panel { padding-top: 8px; }
+        }
+        /* Tabletop and short screens: the whole demo scrolls under a compact header that keeps Close in reach */
+        @media (vertical-viewport-segments: 2), (max-height: 480px) {
+            .demo[open] { display: block; overflow-y: auto; scroll-padding-top: 64px; }
             .demo-body { overflow: visible; }
-            .demo { max-height: env(viewport-segment-height 0 0, 48dvh); margin: 0 auto auto; }
+            .demo-head { position: sticky; top: 0; z-index: 5; padding: 6px 8px 6px 16px; border-bottom-width: 4px; }
+            .demo-head h2 { font-size: 24px; line-height: 1; }
+            .demo-tag { display: none; }
+            .demo-close { width: 44px; height: 44px; }
         }
     </style>
 </head>
@@ -1210,6 +1335,24 @@
     menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', e => {
         if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); menuToggle.focus(); }
+    });
+
+    // Tabletop posture: browsers leave a focused control where it is if it is anywhere on screen,
+    // even on the hinge or below it. Bring keyboard focus up into the top pane.
+    const tabletop = window.matchMedia('(vertical-viewport-segments: 2)');
+    document.addEventListener('focusin', ({ target }) => {
+        if (!tabletop.matches || !target.matches(':focus-visible') || target.closest('.site-header, .demo, .skip')) return;
+        requestAnimationFrame(() => {
+            // The stylesheet sets scroll-padding-bottom to everything below the top pane
+            const root = getComputedStyle(document.documentElement);
+            const paneBottom = window.innerHeight - parseFloat(root.scrollPaddingBottom);
+            if (target.getBoundingClientRect().bottom <= paneBottom) return;
+            target.scrollIntoView({ block: 'center', behavior: 'instant' });
+            // At the very end of the page it cannot come up far enough, so put it wholly below the hinge
+            const hingeEnd = parseFloat(root.getPropertyValue('--hinge-end'));
+            const { top, bottom } = target.getBoundingClientRect();
+            if (bottom > paneBottom && top < hingeEnd) window.scrollBy({ top: top - hingeEnd - 8, behavior: 'instant' });
+        });
     });
 
     // Tournament formats. The panel is plain visible content without JavaScript.
