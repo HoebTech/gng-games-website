@@ -433,6 +433,18 @@
         title.focus({ preventScroll: true });
     }
 
+    // Rotating or folding reflows the dialog. Keep the field being typed in on screen. Nothing is
+    // redrawn, so the game carries on where it was.
+    function keepFieldVisible() {
+        requestAnimationFrame(() => {
+            const field = document.activeElement;
+            // A trivia choice is drawn by its label, which is a little bigger than the radio inside it
+            if (dialog.open && field?.matches('input') && dialog.contains(field)) (field.closest('label') || field).scrollIntoView({ block: 'nearest' });
+        });
+    }
+    window.addEventListener('resize', keepFieldVisible);
+    for (const axis of ['horizontal', 'vertical']) window.matchMedia(`(${axis}-viewport-segments: 2)`).addEventListener?.('change', keepFieldVisible);
+
     document.querySelectorAll('[data-demo]').forEach(b => {
         b.hidden = false;
         b.addEventListener('click', () => {

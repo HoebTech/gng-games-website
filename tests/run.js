@@ -7,6 +7,8 @@ const all = [
     ...['layoutA', 'layoutB', 'links', 'tournaments', 'menu', 'keys', 'motion', 'axe'].map(p => 'site:' + p),
     ...['linked', 'top', 'survey', 'trivia', 'dialog', 'layout', 'axe', 'privacy'].map(p => 'demos:' + p),
 ];
+// These run after the parts above: all at once is enough load to time out page loads
+const fold = ['hero', 'book', 'tabletop', 'sweep', 'rotate'].map(p => 'fold:' + p);
 const parts = process.argv.length > 2 ? process.argv.slice(2) : all;
 
 const server = http.createServer((req, res) => {
@@ -27,9 +29,11 @@ const run = (cmd, args, env) => new Promise(done => {
 });
 server.listen(0, async () => {
     const U = `http://localhost:${server.address().port}/`;
-    const jobs = parts.map(p => { const [file, part] = p.split(':'); return run('node', [file + '.js'], { U, PART: part }); });
+    const start = p => { const [file, part] = p.split(':'); return run('node', [file + '.js'], { U, PART: part }); };
+    const jobs = parts.map(start);
     if (parts === all) jobs.push(run('npx', ['html-validate', '--config', 'htmlvalidate.json', '../index.html']).then(r => { console.log('html-validate:', r.code ? 'FAILED' : 'valid'); return r; }));
     const results = await Promise.all(jobs);
+    if (parts === all) results.push(...await Promise.all(fold.map(start)));
     const sum = i => results.reduce((n, r) => n + Number((r.out.match(/\] (\d+) passed, (\d+) failed/) || [])[i] || 0), 0);
     const crashed = results.filter(r => r.code && !/\d+ failed/.test(r.out)).length;
     console.log(`TOTAL: ${sum(1)} passed, ${sum(2)} failed${crashed ? `, ${crashed} parts did not finish` : ''}`);
